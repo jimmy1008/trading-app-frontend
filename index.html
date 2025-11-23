@@ -59,7 +59,7 @@
         <div id="nav-email" class="text-sm font-semibold">--</div>
       </div>
       <div class="flex items-center gap-3">
-        <a id="nav-profile" href="profile.html" class="px-4 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-100 transition">個人資訊</a>
+        <a id="nav-profile" href="#" class="px-4 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-100 transition">個人資訊</a>
         <button id="nav-logout" class="px-4 py-2 bg-black text-white rounded-xl text-sm hover:bg-gray-800 transition">登出</button>
       </div>
     </div>
@@ -187,31 +187,31 @@
       </div>
       <div class="grid grid-cols-3 md:grid-cols-4 gap-6">
         <button class="exchange-card" data-ex="binance" aria-label="綁定 Binance">
-          <img src="./assets/img/binance.png" alt="Binance" class="exchange-picker-logo mx-auto mb-2">
+          <img src="/assets/img/binance.png" alt="Binance" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Binance</p>
         </button>
         <button class="exchange-card" data-ex="bybit" aria-label="綁定 Bybit">
-          <img src="./assets/img/bybit.png" alt="Bybit" class="exchange-picker-logo mx-auto mb-2">
+          <img src="/assets/img/bybit.png" alt="Bybit" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Bybit</p>
         </button>
         <button class="exchange-card" data-ex="bitget" aria-label="綁定 Bitget">
-          <img src="./assets/img/bitget.png" alt="Bitget" class="exchange-picker-logo mx-auto mb-2">
+          <img src="/assets/img/bitget.png" alt="Bitget" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Bitget</p>
         </button>
         <button class="exchange-card" data-ex="okx" aria-label="綁定 OKX">
-          <img src="./assets/img/okx.png" alt="OKX" class="exchange-picker-logo mx-auto mb-2">
+          <img src="/assets/img/okx.png" alt="OKX" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">OKX</p>
         </button>
         <button class="exchange-card" data-ex="bingx" aria-label="綁定 BingX">
-          <img src="./assets/img/bingx.png" alt="BingX" class="exchange-picker-logo mx-auto mb-2">
+          <img src="/assets/img/bingx.png" alt="BingX" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">BingX</p>
         </button>
         <button class="exchange-card" data-ex="mexc" aria-label="綁定 MEXC">
-          <img src="./assets/img/mexc.png" alt="MEXC" class="exchange-picker-logo mx-auto mb-2">
+          <img src="/assets/img/mexc.png" alt="MEXC" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">MEXC</p>
         </button>
         <button class="exchange-card" data-ex="gate" aria-label="綁定 Gate.io">
-          <img src="./assets/img/gate.png" alt="Gate.io" class="exchange-picker-logo mx-auto mb-2">
+          <img src="/assets/img/gate.png" alt="Gate.io" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Gate.io</p>
         </button>
       </div>
@@ -400,8 +400,40 @@
     <button id="confirm-no" aria-hidden="true">否</button>
   </div>
 
+  <!-- Profile Modal -->
+  <div id="profile-modal-bg" class="fixed inset-0 bg-black/30 hidden z-[90] flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-8 w-full max-w-lg shadow-xl">
+      <h2 class="text-xl font-semibold mb-4">個人資訊</h2>
+      <div id="profile-content" class="space-y-4">
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-gray-600 w-24">Email</span>
+          <span id="profile-email" class="text-base flex-1">--</span>
+          <button class="px-3 py-1 text-sm border border-gray-300 rounded-xl hover:bg-gray-100" id="bindEmailBtn">綁定</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-gray-600 w-24">Google ID</span>
+          <span id="profile-google-id" class="text-base flex-1">尚未綁定</span>
+          <button class="px-3 py-1 text-sm border border-gray-300 rounded-xl hover:bg-gray-100" id="bindGoogleBtn">綁定</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-gray-600 w-24">Telegram ID</span>
+          <span id="profile-telegram-id" class="text-base flex-1">尚未綁定</span>
+          <button class="px-3 py-1 text-sm border border-gray-300 rounded-xl hover:bg-gray-100" id="bindTelegramBtn">綁定</button>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-4 space-y-3 profile-nickname-box">
+          <label class="text-sm text-gray-600 field-label" for="nicknameInput">暱稱設定</label>
+          <input id="nicknameInput" type="text" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800 input" placeholder="輸入暱稱" />
+          <button id="nicknameSaveBtn" class="btn btn-primary w-full bg-black text-white rounded-xl py-2 text-sm hover:bg-gray-800 transition">更新暱稱</button>
+          <p id="nicknameError" class="text-xs text-gray-500 error-text"></p>
+        </div>
+      </div>
+      <button id="profile-close" class="mt-6 bg-black text-white px-4 py-2 rounded-xl">關閉</button>
+    </div>
+  </div>
+
   <script type="module" src="./assets/js/records.js"></script>
   <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/profile.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </body>
 </html>
