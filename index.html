@@ -48,7 +48,7 @@
       </div>
     </div>
     <div>
-      <button id="quick-add-btn" class="w-full border border-gray-300 rounded-xl py-2 text-sm hover:bg-gray-100 transition">快速建立</button>
+      <button id="open-record-btn" class="w-full border border-gray-300 rounded-xl py-2 text-sm hover:bg-gray-100 transition">快速建立</button>
     </div>
   </aside>
 
@@ -240,11 +240,11 @@
     </div>
   </div>
 
-  <div id="record-modal-bg" class="fixed inset-0 bg-black/30 hidden z-[80] flex items-center justify-center">
+  <div id="modal-bg" class="fixed inset-0 bg-black/30 hidden z-[80] flex items-center justify-center">
     <div id="record-modal" class="w-full bg-white border border-gray-200 rounded-[32px] shadow-2xl p-8 space-y-8">
       <div class="flex justify-between items-center">
         <h2 class="text-xl font-semibold">快速建立交易紀錄</h2>
-        <button id="record-close" class="text-2xl text-gray-500 hover:text-gray-800" aria-label="關閉">×</button>
+        <button id="modal-close-btn" class="text-2xl text-gray-500 hover:text-gray-800" aria-label="關閉">×</button>
       </div>
       <div class="record-modal-body">
         <div class="record-left-stack space-y-6">
@@ -320,8 +320,8 @@
         </div>
       </div>
       <div class="record-modal-actions">
-        <button id="record-cancel" class="record-action-btn border border-gray-300 bg-white text-gray-600">取消</button>
-        <button id="record-submit" class="record-action-btn bg-black text-white">保存</button>
+        <button id="modal-cancel-btn" class="record-action-btn border border-gray-300 bg-white text-gray-600">取消</button>
+        <button id="modal-save-btn" class="record-action-btn bg-black text-white">保存</button>
       </div>
     </div>
   </div>

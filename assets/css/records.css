@@ -1658,7 +1658,7 @@ aside{
   overflow-y: auto;
 }
 
-#record-modal-bg {
+#modal-bg {
   align-items: flex-start;
   justify-content: center;
   padding: 24px 16px;

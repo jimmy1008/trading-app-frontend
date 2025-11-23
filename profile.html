@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta http-equiv="Content-Encoding" content="identity">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>個人資訊 | y1ran</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,117 +23,38 @@
           <p class="text-sm text-gray-500">檢視帳戶資料並更新暱稱</p>
         </div>
         <div class="flex items-center gap-3">
-          <a href="index.html" class="px-4 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-100 transition">返回儀表板</a>
+          <button id="openProfileBtn" class="px-4 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-100 transition">個人資訊</button>
           <button id="profile-logout" class="px-4 py-2 bg-black text-white rounded-xl text-sm hover:bg-gray-800 transition">登出</button>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="space-y-4">
-          <div>
-            <div class="text-xs text-gray-500">Email</div>
-            <div id="profile-email" class="text-lg font-semibold">--</div>
-          </div>
-          <div>
-            <div class="text-xs text-gray-500">Google ID</div>
-            <div id="profile-google-id" class="text-base">尚未綁定</div>
-          </div>
-          <div>
-            <div class="text-xs text-gray-500">Telegram ID</div>
-            <div id="profile-telegram-id" class="text-base">尚未綁定</div>
-          </div>
+      <div class="space-y-4">
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-gray-600 w-24">Email</span>
+          <span id="profile-email" class="text-base flex-1">--</span>
+          <button class="px-3 py-1 text-sm border border-gray-300 rounded-xl hover:bg-gray-100" id="bindEmailBtn">綁定</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-gray-600 w-24">Google ID</span>
+          <span id="profile-google-id" class="text-base flex-1">尚未綁定</span>
+          <button class="px-3 py-1 text-sm border border-gray-300 rounded-xl hover:bg-gray-100" id="bindGoogleBtn">綁定</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-gray-600 w-24">Telegram ID</span>
+          <span id="profile-telegram-id" class="text-base flex-1">尚未綁定</span>
+          <button class="px-3 py-1 text-sm border border-gray-300 rounded-xl hover:bg-gray-100" id="bindTelegramBtn">綁定</button>
         </div>
 
-        <form id="nickname-form" class="bg-gray-50 rounded-2xl p-4 space-y-3">
-          <label class="text-sm text-gray-600" for="nickname-input">暱稱設定</label>
-          <input id="nickname-input" type="text" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="輸入暱稱">
-          <button type="submit" class="w-full bg-black text-white rounded-xl py-2 text-sm hover:bg-gray-800 transition">更新暱稱</button>
-          <p id="profile-message" class="text-xs text-gray-500"></p>
-        </form>
+        <div class="bg-gray-50 rounded-2xl p-4 space-y-3 profile-nickname-box">
+          <label class="text-sm text-gray-600 field-label" for="nicknameInput">暱稱設定</label>
+          <input id="nicknameInput" type="text" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800 input" placeholder="輸入暱稱" />
+          <button id="nicknameSaveBtn" class="btn btn-primary w-full bg-black text-white rounded-xl py-2 text-sm hover:bg-gray-800 transition">更新暱稱</button>
+          <p id="nicknameError" class="text-xs text-gray-500 error-text"></p>
+        </div>
       </div>
     </div>
   </div>
 
-  <script type="module">
-    import { apiGet, API_BASE, logout as apiLogout, getToken } from "./js/api.js";
-    const messageEl = document.getElementById('profile-message');
-    const emailEl = document.getElementById('profile-email');
-    const googleEl = document.getElementById('profile-google-id');
-    const telegramEl = document.getElementById('profile-telegram-id');
-    const nicknameInput = document.getElementById('nickname-input');
-
-    function logout() {
-      apiLogout();
-    }
-
-    document.getElementById('profile-logout')?.addEventListener('click', () => {
-      if (confirm('確定要登出嗎？')) logout();
-    });
-
-    async function loadProfile() {
-      try {
-        const resp = await apiGet("/users/me");
-        const data = resp?.user || resp;
-        if (emailEl) emailEl.textContent = data?.email || '--';
-        if (googleEl) googleEl.textContent = data?.google_sub || '尚未綁定';
-        if (telegramEl) telegramEl.textContent = data?.telegram_sub || '尚未綁定';
-        if (nicknameInput) nicknameInput.value = data?.display_name || data?.username || '';
-
-        const stored = {
-          id: data?.id,
-          username: data?.display_name || data?.username,
-          email: data?.email,
-          google_sub: data?.google_sub,
-          telegram_sub: data?.telegram_sub,
-          avatarUrl: data?.avatar_url,
-          display_name: data?.display_name
-        };
-        localStorage.setItem('authUser', JSON.stringify(stored));
-      } catch (err) {
-        console.error("loadProfile error", err);
-        const status = err?.response?.status || err?.status;
-        if (status === 401 || status === 403) {
-          logout();
-        } else if (messageEl) {
-          messageEl.textContent = "載入失敗，請稍後再試";
-          messageEl.style.color = "#dc2626";
-        }
-      }
-    }
-
-    document.getElementById('nickname-form')?.addEventListener('submit', async e => {
-      e.preventDefault();
-      const nickname = nicknameInput.value.trim();
-      if (!nickname) {
-        messageEl.textContent = '請輸入暱稱';
-        messageEl.style.color = '#dc2626';
-        return;
-      }
-      try {
-        const res = await fetch(`${API_BASE}/users/me`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${getToken()}`
-          },
-          body: JSON.stringify({ displayName: nickname })
-        });
-        if (!res.ok) throw new Error('update_failed');
-        messageEl.textContent = '已更新暱稱';
-        messageEl.style.color = '#16a34a';
-        const stored = JSON.parse(localStorage.getItem('authUser') || '{}');
-        stored.username = nickname;
-        stored.display_name = nickname;
-        localStorage.setItem('authUser', JSON.stringify(stored));
-      } catch (err) {
-        console.error(err);
-        messageEl.textContent = '更新失敗，請稍後再試';
-        messageEl.style.color = '#dc2626';
-      }
-    });
-
-    loadProfile();
-  </script>
+  <script type="module" src="./js/profile.js"></script>
 </body>
 </html>
-
