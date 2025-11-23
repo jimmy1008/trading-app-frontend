@@ -1,4 +1,4 @@
-import { apiGet, apiPostJson } from "./api.js";
+ï»¿import { apiGet, apiPostJson } from "./api.js";
 
 const avatarInput = document.getElementById('avatar-input');
 const avatarImg = document.getElementById('user-avatar');
@@ -16,7 +16,11 @@ const exchangeKey = document.getElementById('exchange-key');
 const exchangeSecret = document.getElementById('exchange-secret');
 const exchangePassphrase = document.getElementById('exchange-passphrase');
 const quickAddBtn = document.getElementById('quick-add-btn');
-const recordModal = document.getElementById('record-modal-bg');
+const recordModalBg = document.getElementById('record-modal-bg');
+const recordModal = document.getElementById('record-modal');
+const recordClose = document.getElementById('record-close');
+const recordCancel = document.getElementById('record-cancel');
+const recordSave = document.getElementById('record-submit');
 
 let currentExchange = null;
 const defaultAvatar = './assets/img/avatar-default.png';
@@ -60,7 +64,7 @@ async function loadCurrentUser() {
     if (status === 401 || status === 403) {
       performLogout();
     } else if (navEmail) {
-      navEmail.textContent = "¸ü¤J¥¢±Ñ";
+      navEmail.textContent = "è¼‰å…¥å¤±æ•—";
     }
   }
 }
@@ -89,7 +93,7 @@ async function loadUserExchanges() {
   try {
     const rows = await apiGet('/exchanges');
     if (!rows || !rows.length) {
-      exchangeList.innerHTML = '<div class="text-sm text-gray-500">©|¥¼·s¼W¥ô¦ó¥æ©ö©Ò</div>';
+      exchangeList.innerHTML = '<div class="text-sm text-gray-500">å°šæœªæ–°å¢žä»»ä½•äº¤æ˜“æ‰€</div>';
       return;
     }
     rows.forEach(r => {
@@ -100,7 +104,7 @@ async function loadUserExchanges() {
     });
   } catch (err) {
     console.error("loadUserExchanges error", err);
-    exchangeList.innerHTML = '<div class="text-sm text-red-500">¸ü¤J¥¢±Ñ</div>';
+    exchangeList.innerHTML = '<div class="text-sm text-red-500">è¼‰å…¥å¤±æ•—</div>';
   }
 }
 
@@ -142,7 +146,7 @@ function bindExchangePicker() {
     card.addEventListener('click', () => {
       currentExchange = card.dataset.ex;
       const title = document.getElementById('api-modal-title');
-      if (title) title.textContent = `¸j©w ${card.textContent.trim()}`;
+      if (title) title.textContent = `ç¶å®š ${card.textContent.trim()}`;
       closeExchangePicker();
       openApiModal();
     });
@@ -153,7 +157,7 @@ function bindExchangePicker() {
     const secret = exchangeSecret.value.trim();
     const pass = exchangePassphrase.value.trim();
     if (!currentExchange || !key || !secret) {
-      alert('½Ð§¹¾ã¶ñ¼g¥²­nÄæ¦ì');
+      alert('è«‹å®Œæ•´å¡«å¯«å¿…è¦æ¬„ä½');
       return;
     }
     try {
@@ -167,16 +171,47 @@ function bindExchangePicker() {
       await loadUserExchanges();
     } catch (err) {
       console.error(err);
-      alert('¸j©w¥¢±Ñ¡A½Ðµy«á¦A¸Õ');
+      alert('ç¶å®šå¤±æ•—ï¼Œè«‹ç¨å¾Œå†è©¦');
     }
   });
 }
 
+function openRecordModal() {
+  if (recordModalBg) recordModalBg.classList.remove('hidden');
+  if (recordModal) recordModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeRecordModal() {
+  recordModalBg?.classList.add('hidden');
+  recordModal?.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
 function bindQuickAdd() {
-  if (!quickAddBtn || !recordModal) return;
-  quickAddBtn.addEventListener('click', () => {
-    recordModal.classList.remove('hidden');
+  if (!quickAddBtn || !recordModalBg) return;
+  quickAddBtn.addEventListener('click', openRecordModal);
+}
+
+function bindRecordModal() {
+  if (!recordModalBg) return;
+  recordModalBg.addEventListener('click', (e) => {
+    if (e.target === recordModalBg) {
+      closeRecordModal();
+    }
   });
+  recordClose?.addEventListener('click', closeRecordModal);
+  recordCancel?.addEventListener('click', closeRecordModal);
+  if (recordSave) {
+    recordSave.addEventListener('click', () => {
+      if (typeof window.saveRecord === 'function') {
+        window.saveRecord();
+      } else {
+        alert('å·²å„²å­˜ï¼ˆæŽ¥å¾Œç«¯ APIï¼‰');
+      }
+      closeRecordModal();
+    });
+  }
 }
 
 function bindProfileLinks() {
@@ -198,6 +233,7 @@ async function init() {
   bindAvatarUpload();
   bindExchangePicker();
   bindQuickAdd();
+  bindRecordModal();
   bindProfileLinks();
   await loadUserExchanges();
 }

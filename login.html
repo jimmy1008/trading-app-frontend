@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>登入 y1ran</title>
+  <title>?餃 y1ran</title>
   <style>
     :root { color-scheme: light; }
     body {
@@ -130,21 +130,21 @@
 </head>
 <body>
   <div class="card">
-    <p class="subtitle">使用任何方式登入 y1ran</p>
+    <p class="subtitle">雿輻隞颱??孵??餃 y1ran</p>
     <h1 class="title">y1ran</h1>
 
     <div class="form-section">
       <div class="form-group">
-        <label for="login-username">帳號</label>
-        <input id="login-username" class="input" type="text" placeholder="輸入帳號或 Email">
+        <label for="login-username">撣唾?</label>
+        <input id="login-username" class="input" type="text" placeholder="頛詨撣唾???Email">
       </div>
       <div class="form-group">
-        <label for="login-password">密碼</label>
-        <input id="login-password" class="input" type="password" placeholder="輸入密碼">
+        <label for="login-password">撖Ⅳ</label>
+        <input id="login-password" class="input" type="password" placeholder="頛詨撖Ⅳ">
       </div>
-      <button id="login-btn" class="btn" type="button">登入</button>
+      <button id="login-btn" class="btn" type="button">?餃</button>
 
-      <div class="divider">或使用</div>
+      <div class="divider">?蝙??/div>
       <div id="google-signin">
         <div id="g_id_onload"
           data-client_id="777320476444-89anlckf3uipogs3h9isg4tkr347ap6u.apps.googleusercontent.com"
@@ -174,7 +174,7 @@
 
     <div id="login-message"></div>
     <div class="toggle-link">
-      沒有帳號？<a href="register.html">註冊</a>
+      瘝?撣唾?嚗?a href="register.html">閮餃?</a>
     </div>
   </div>
 
@@ -196,40 +196,40 @@
       const password = document.getElementById("login-password").value;
 
       if (!username || !password) {
-        setMessage("請填寫帳號與密碼", "error");
+        setMessage("隢‵撖怠董??撖Ⅳ", "error");
         return;
       }
 
       try {
-        setMessage("登入中...", "info");
+        setMessage("?餃銝?..", "info");
         const data = await apiPostJson("/auth/login", { username, password });
         localStorage.setItem("token", data.token);
         localStorage.setItem("authUser", JSON.stringify(data.user));
         window.location.href = "index.html";
       } catch (err) {
         console.error(err);
-        setMessage("登入失敗，請確認帳密", "error");
+        setMessage("?餃憭望?嚗?蝣箄?撣喳?", "error");
       }
     });
 
     window.handleCredentialResponse = function handleCredentialResponse(response) {
       if (!response || !response.credential) {
-        setMessage("Google 回傳無效，請重試", "error");
+        setMessage("Google ??⊥?嚗??岫", "error");
         return;
       }
-      setMessage("登入中...", "info");
+      setMessage("?餃銝?..", "info");
       const btn = document.querySelector(".g_id_signin button") || document.querySelector(".g_id_signin");
       const originalText = btn?.textContent;
       if (btn) {
         btn.disabled = true;
-        btn.textContent = "正在驗證中…";
+        btn.textContent = "甇?撽?銝凌?;
       }
       axios.post(`${API_BASE}/auth/google`, { credential: response.credential })
         .then(res => {
           const { token, user, error } = res.data;
           if (error === "google_not_bound") {
-            alert("尚未綁定 Google，請先帳密登入後綁定");
-            setMessage("尚未綁定 Google，請先帳密登入後綁定", "error");
+            alert("撠蝬? Google嚗??董撖?亙?蝬?");
+            setMessage("撠蝬? Google嚗??董撖?亙?蝬?", "error");
             return;
           }
           if (!token || !user) {
@@ -242,10 +242,10 @@
         .catch(err => {
           console.error(err);
           const msg = err.response?.data?.error === "google_not_bound"
-            ? "尚未綁定，請先帳密登入後綁定 Google"
-            : "Google 登入失敗，請稍後再試";
+            ? "撠蝬?嚗??董撖?亙?蝬? Google"
+            : "Google ?餃憭望?嚗?蝔??岫";
           if (err.response?.data?.error === "google_not_bound") {
-            alert("尚未綁定 Google，請先使用帳號密碼登入後綁定");
+            alert("撠蝬? Google嚗??蝙?典董??蝣潛?亙?蝬?");
           }
           setMessage(msg, "error");
         })
@@ -259,11 +259,11 @@
 
     window.onTelegramAuth = async function onTelegramAuth(user) {
       try {
-        setMessage("登入中...", "info");
+        setMessage("?餃銝?..", "info");
         const data = await apiPostJson("/auth/telegram", user);
         if (data?.error === "telegram_not_bound") {
-          setMessage("尚未綁定 Telegram，請先帳密登入後綁定", "error");
-          alert("尚未綁定 Telegram，請先使用帳號密碼登入後綁定");
+          setMessage("撠蝬? Telegram嚗??董撖?亙?蝬?", "error");
+          alert("撠蝬? Telegram嚗??蝙?典董??蝣潛?亙?蝬?");
           return;
         }
         localStorage.setItem("token", data.token);
@@ -272,10 +272,10 @@
       } catch (err) {
         console.error(err);
         const msg = err.response?.data?.error === "telegram_not_bound"
-          ? "尚未綁定 Telegram，請先帳密登入後綁定"
-          : "Telegram 登入失敗，請稍後再試";
+          ? "撠蝬? Telegram嚗??董撖?亙?蝬?"
+          : "Telegram ?餃憭望?嚗?蝔??岫";
         setMessage(msg, "error");
-        alert("Telegram 登入驗證失敗，請稍後再試");
+        alert("Telegram ?餃撽?憭望?嚗?蝔??岫");
       }
     };
 
@@ -284,3 +284,4 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>
+
