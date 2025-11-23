@@ -481,11 +481,22 @@
     const profileLogoutBtn = document.getElementById('profile-logout');
     const nameEl = document.getElementById('user-name');
     const uidEl = document.getElementById('user-uid');
+    const avatarInput = document.getElementById('avatar-input');
+    const avatarImg = document.getElementById('user-avatar');
+    const exchangeList = document.getElementById('exchange-list');
+    const exchangePicker = document.getElementById('exchange-picker-bg');
+    const apiModal = document.getElementById('api-modal-bg');
+    const quickAddBtn = document.getElementById('quick-add-btn');
+    const recordModal = document.getElementById('record-modal-bg');
 
     function performLogout() {
       localStorage.removeItem('token');
       localStorage.removeItem('authUser');
       window.location.href = 'login.html';
+    }
+
+    function setAvatar(src) {
+      if (avatarImg) avatarImg.src = src || 'https://via.placeholder.com/120?text=Avatar';
     }
 
     async function loadCurrentUser() {
@@ -495,20 +506,13 @@
         return;
       }
       try {
-        const data = await apiGet("/auth/me");
-        const cleanUser = {
-          id: data.id,
-          username: data.username,
-          email: data.email,
-          gender: data.gender,
-          google_sub: data.google_sub,
-          telegram_sub: data.telegram_sub
-        };
-        localStorage.setItem('authUser', JSON.stringify(cleanUser));
+        const data = await apiGet("/users/me");
+        localStorage.setItem('authUser', JSON.stringify(data));
 
         if (navEmail) navEmail.textContent = data?.email || '--';
         if (nameEl) nameEl.textContent = data?.username || 'user';
         if (uidEl) uidEl.textContent = `UID : ${data?.id ?? '--'}`;
+        setAvatar(data?.avatar_url);
       } catch (err) {
         console.error("loadCurrentUser error", err);
         const status = err?.response?.status || err?.status;
@@ -520,9 +524,69 @@
       }
     }
 
+    async function loadExchanges() {
+      if (!exchangeList) return;
+      exchangeList.innerHTML = '';
+      try {
+        const list = await apiGet("/exchanges/list");
+        if (!list || !list.length) {
+          exchangeList.innerHTML = '<div class="text-sm text-gray-500">尚未新增任何交易所</div>';
+          return;
+        }
+        list.forEach(item => {
+          const div = document.createElement('div');
+          div.className = "flex items-center gap-2 text-sm text-gray-700";
+          const icon = document.createElement('span');
+          icon.textContent = '●';
+          icon.className = "text-xs";
+          const label = document.createElement('span');
+          label.textContent = item.exchange || item.code || '';
+          div.appendChild(icon);
+          div.appendChild(label);
+          exchangeList.appendChild(div);
+        });
+      } catch (err) {
+        console.error("loadExchanges error", err);
+        exchangeList.innerHTML = '<div class="text-sm text-red-500">載入失敗</div>';
+      }
+    }
+
+    function openExchangePicker() {
+      if (exchangePicker) exchangePicker.classList.remove('hidden');
+    }
+
+    function openApiModal() {
+      if (apiModal) apiModal.classList.remove('hidden');
+    }
+
+    function bindAvatarUpload() {
+      if (!avatarInput || !avatarImg) return;
+      avatarImg.addEventListener('click', () => avatarInput.click());
+      avatarInput.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const form = new FormData();
+        form.append('avatar', file);
+        try {
+          await fetch('/users/avatar', {
+            method: 'PUT',
+            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+            body: form
+          });
+          setAvatar(URL.createObjectURL(file));
+        } catch (err) {
+          console.error('avatar upload error', err);
+        }
+      });
+    }
+
     logoutBtn?.addEventListener('click', performLogout);
     profileLogoutBtn?.addEventListener('click', performLogout);
+    document.getElementById('add-exchange-btn')?.addEventListener('click', openExchangePicker);
+    quickAddBtn?.addEventListener('click', () => recordModal?.classList?.remove('hidden'));
+    bindAvatarUpload();
     loadCurrentUser();
+    loadExchanges();
   </script>
 </body>
 </html>
