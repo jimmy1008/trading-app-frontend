@@ -19,6 +19,7 @@ const quickAddBtn = document.getElementById('quick-add-btn');
 const recordModal = document.getElementById('record-modal-bg');
 
 let currentExchange = null;
+const defaultAvatar = './assets/img/avatar-default.png';
 
 function performLogout() {
   localStorage.removeItem('token');
@@ -27,7 +28,7 @@ function performLogout() {
 }
 
 function setAvatar(src) {
-  if (avatarImg) avatarImg.src = src || './assets/img/avatar-default.png';
+  if (avatarImg) avatarImg.src = src || defaultAvatar;
 }
 
 async function loadCurrentUser() {
@@ -37,7 +38,8 @@ async function loadCurrentUser() {
     return;
   }
   try {
-    const data = await apiGet("/users/me");
+    const resp = await apiGet("/users/me");
+    const data = resp?.user || resp;
     const authUser = {
       id: data.id,
       uid: data.id,
@@ -58,7 +60,7 @@ async function loadCurrentUser() {
     if (status === 401 || status === 403) {
       performLogout();
     } else if (navEmail) {
-      navEmail.textContent = "è¼‰å…¥å¤±æ•—";
+      navEmail.textContent = "¸ü¤J¥¢±Ñ";
     }
   }
 }
@@ -87,7 +89,7 @@ async function loadUserExchanges() {
   try {
     const rows = await apiGet('/exchanges');
     if (!rows || !rows.length) {
-      exchangeList.innerHTML = '<div class="text-sm text-gray-500">å°šæœªæ–°å¢žä»»ä½•äº¤æ˜“æ‰€</div>';
+      exchangeList.innerHTML = '<div class="text-sm text-gray-500">©|¥¼·s¼W¥ô¦ó¥æ©ö©Ò</div>';
       return;
     }
     rows.forEach(r => {
@@ -98,7 +100,7 @@ async function loadUserExchanges() {
     });
   } catch (err) {
     console.error("loadUserExchanges error", err);
-    exchangeList.innerHTML = '<div class="text-sm text-red-500">è¼‰å…¥å¤±æ•—</div>';
+    exchangeList.innerHTML = '<div class="text-sm text-red-500">¸ü¤J¥¢±Ñ</div>';
   }
 }
 
@@ -140,7 +142,7 @@ function bindExchangePicker() {
     card.addEventListener('click', () => {
       currentExchange = card.dataset.ex;
       const title = document.getElementById('api-modal-title');
-      if (title) title.textContent = `ç¶å®š ${card.textContent.trim()}`;
+      if (title) title.textContent = `¸j©w ${card.textContent.trim()}`;
       closeExchangePicker();
       openApiModal();
     });
@@ -151,7 +153,7 @@ function bindExchangePicker() {
     const secret = exchangeSecret.value.trim();
     const pass = exchangePassphrase.value.trim();
     if (!currentExchange || !key || !secret) {
-      alert('è«‹å®Œæ•´å¡«å¯«å¿…è¦æ¬„ä½');
+      alert('½Ð§¹¾ã¶ñ¼g¥²­nÄæ¦ì');
       return;
     }
     try {
@@ -165,7 +167,7 @@ function bindExchangePicker() {
       await loadUserExchanges();
     } catch (err) {
       console.error(err);
-      alert('ç¶å®šå¤±æ•—ï¼Œè«‹ç¨å¾Œå†è©¦');
+      alert('¸j©w¥¢±Ñ¡A½Ðµy«á¦A¸Õ');
     }
   });
 }
@@ -177,11 +179,26 @@ function bindQuickAdd() {
   });
 }
 
+function bindProfileLinks() {
+  const avatarBox = document.getElementById('avatar-box');
+  const userNameEl = document.getElementById('user-name');
+  const goProfile = () => { window.location.href = 'profile.html'; };
+  if (avatarBox) {
+    avatarBox.style.cursor = 'pointer';
+    avatarBox.addEventListener('click', goProfile);
+  }
+  if (userNameEl) {
+    userNameEl.style.cursor = 'pointer';
+    userNameEl.addEventListener('click', goProfile);
+  }
+}
+
 async function init() {
   await loadCurrentUser();
   bindAvatarUpload();
   bindExchangePicker();
   bindQuickAdd();
+  bindProfileLinks();
   await loadUserExchanges();
 }
 

@@ -1581,10 +1581,10 @@ aside{
 }
 .extra-field-remove:hover { color: #ef4444; }
 .exchange-picker-logo{
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
 }
 
 .logo-circle{
@@ -1649,4 +1649,42 @@ aside{
 #user-name:hover,
 #user-uid:hover{
   color: #0f172a;
+}
+
+#record-modal {
+  max-width: 1080px;
+  width: min(1080px, 100vw - 32px);
+  max-height: min(90vh, 720px);
+  overflow-y: auto;
+}
+
+#record-modal-bg {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.record-modal-body {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .record-modal-body {
+    grid-template-columns: 1fr;
+  }
+  #record-modal {
+    max-height: 90vh;
+  }
+}
+
+@media (max-width: 640px) {
+  #record-modal {
+    padding: 16px;
+  }
+}
+
+#record-image-area {
+  min-height: 220px;
 }
