@@ -1,15 +1,188 @@
-﻿import { loadView } from '../router/view-loader.js';
-import { initUserBasics } from './modules/user.js';
-import { initProfileModal } from './modules/profile.js';
-import { initExchangeControls, refreshBalances } from './modules/exchanges.js';
+import { apiGet, apiPostJson } from "./api.js";
 
-window.__appRouter = { loadView };
-window.__appServices = window.__appServices || {};
-window.__appServices.refreshBalances = refreshBalances;
+const avatarInput = document.getElementById('avatar-input');
+const avatarImg = document.getElementById('user-avatar');
+const nameEl = document.getElementById('user-name');
+const uidEl = document.getElementById('user-uid');
+const navEmail = document.getElementById('nav-email');
+const exchangeList = document.getElementById('exchange-list');
+const addExchangeBtn = document.getElementById('add-exchange-btn');
+const exchangePickerBg = document.getElementById('exchange-picker-bg');
+const exchangePickerClose = document.getElementById('exchange-picker-close');
+const apiModalBg = document.getElementById('api-modal-bg');
+const apiCancel = document.getElementById('api-cancel');
+const apiSave = document.getElementById('api-save');
+const exchangeKey = document.getElementById('exchange-key');
+const exchangeSecret = document.getElementById('exchange-secret');
+const exchangePassphrase = document.getElementById('exchange-passphrase');
+const quickAddBtn = document.getElementById('quick-add-btn');
+const recordModal = document.getElementById('record-modal-bg');
 
-document.addEventListener('DOMContentLoaded', () => {
-  const user = initUserBasics();
-  if (!user) return;
-  initProfileModal();
-  initExchangeControls();
-});
+let currentExchange = null;
+
+function performLogout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('authUser');
+  window.location.href = 'login.html';
+}
+
+function setAvatar(src) {
+  if (avatarImg) avatarImg.src = src || './assets/img/avatar-default.png';
+}
+
+async function loadCurrentUser() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    performLogout();
+    return;
+  }
+  try {
+    const data = await apiGet("/users/me");
+    const authUser = {
+      id: data.id,
+      uid: data.id,
+      username: data.display_name || data.username || (data.email?.split('@')[0] || 'user'),
+      email: data.email,
+      google_sub: data.google_sub,
+      telegram_sub: data.telegram_sub,
+      avatarUrl: data.avatar_url
+    };
+    localStorage.setItem('authUser', JSON.stringify(authUser));
+    if (nameEl) nameEl.textContent = authUser.username || 'user';
+    if (uidEl) uidEl.textContent = `UID : ${authUser.uid || '--'}`;
+    if (navEmail) navEmail.textContent = authUser.email || '--';
+    setAvatar(authUser.avatarUrl);
+  } catch (err) {
+    console.error("loadCurrentUser error", err);
+    const status = err?.response?.status || err?.status;
+    if (status === 401 || status === 403) {
+      performLogout();
+    } else if (navEmail) {
+      navEmail.textContent = "載入失敗";
+    }
+  }
+}
+
+function bindAvatarUpload() {
+  if (!avatarInput || !avatarImg) return;
+  avatarImg.addEventListener('click', () => avatarInput.click());
+  avatarInput.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const dataUrl = ev.target?.result;
+      setAvatar(dataUrl);
+      const stored = JSON.parse(localStorage.getItem('authUser') || '{}');
+      stored.avatarUrl = dataUrl;
+      localStorage.setItem('authUser', JSON.stringify(stored));
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function loadUserExchanges() {
+  if (!exchangeList) return;
+  exchangeList.innerHTML = '';
+  try {
+    const rows = await apiGet('/exchanges');
+    if (!rows || !rows.length) {
+      exchangeList.innerHTML = '<div class="text-sm text-gray-500">尚未新增任何交易所</div>';
+      return;
+    }
+    rows.forEach(r => {
+      const div = document.createElement('div');
+      div.className = "mb-1 text-sm px-3 py-1 rounded-xl bg-gray-100 flex justify-between items-center";
+      div.textContent = r.name || r.code || r.exchange || '';
+      exchangeList.appendChild(div);
+    });
+  } catch (err) {
+    console.error("loadUserExchanges error", err);
+    exchangeList.innerHTML = '<div class="text-sm text-red-500">載入失敗</div>';
+  }
+}
+
+function closeExchangePicker() {
+  exchangePickerBg?.classList.add('hidden');
+}
+
+function openExchangePicker() {
+  exchangePickerBg?.classList.remove('hidden');
+}
+
+function closeApiModal() {
+  apiModalBg?.classList.add('hidden');
+  exchangeKey.value = '';
+  exchangeSecret.value = '';
+  exchangePassphrase.value = '';
+  currentExchange = null;
+}
+
+function openApiModal() {
+  apiModalBg?.classList.remove('hidden');
+}
+
+function bindExchangePicker() {
+  addExchangeBtn?.addEventListener('click', openExchangePicker);
+  exchangePickerClose?.addEventListener('click', closeExchangePicker);
+  exchangePickerBg?.addEventListener('click', (e) => {
+    if (e.target === exchangePickerBg) closeExchangePicker();
+  });
+  apiCancel?.addEventListener('click', () => {
+    closeApiModal();
+    closeExchangePicker();
+  });
+  apiModalBg?.addEventListener('click', (e) => {
+    if (e.target === apiModalBg) closeApiModal();
+  });
+
+  document.querySelectorAll('.exchange-card').forEach(card => {
+    card.addEventListener('click', () => {
+      currentExchange = card.dataset.ex;
+      const title = document.getElementById('api-modal-title');
+      if (title) title.textContent = `綁定 ${card.textContent.trim()}`;
+      closeExchangePicker();
+      openApiModal();
+    });
+  });
+
+  apiSave?.addEventListener('click', async () => {
+    const key = exchangeKey.value.trim();
+    const secret = exchangeSecret.value.trim();
+    const pass = exchangePassphrase.value.trim();
+    if (!currentExchange || !key || !secret) {
+      alert('請完整填寫必要欄位');
+      return;
+    }
+    try {
+      await apiPostJson('/exchanges', {
+        code: currentExchange,
+        api_key: key,
+        api_secret: secret,
+        passphrase: pass || null
+      });
+      closeApiModal();
+      await loadUserExchanges();
+    } catch (err) {
+      console.error(err);
+      alert('綁定失敗，請稍後再試');
+    }
+  });
+}
+
+function bindQuickAdd() {
+  if (!quickAddBtn || !recordModal) return;
+  quickAddBtn.addEventListener('click', () => {
+    recordModal.classList.remove('hidden');
+  });
+}
+
+async function init() {
+  await loadCurrentUser();
+  bindAvatarUpload();
+  bindExchangePicker();
+  bindQuickAdd();
+  await loadUserExchanges();
+}
+
+document.addEventListener('DOMContentLoaded', init);

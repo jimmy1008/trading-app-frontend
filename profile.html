@@ -90,18 +90,19 @@
 
     async function loadProfile() {
       try {
-        const data = await apiGet("/auth/me");
+        const data = await apiGet("/users/me");
         if (emailEl) emailEl.textContent = data?.email || '--';
-        if (googleEl) googleEl.textContent = data?.google_sub || '--';
-        if (telegramEl) telegramEl.textContent = data?.telegram_sub || '--';
-        if (nicknameInput) nicknameInput.value = data?.username || '';
+        if (googleEl) googleEl.textContent = data?.google_sub || '尚未綁定';
+        if (telegramEl) telegramEl.textContent = data?.telegram_sub || '尚未綁定';
+        if (nicknameInput) nicknameInput.value = data?.display_name || data?.username || '';
 
         const stored = {
           id: data?.id,
-          username: data?.username,
+          username: data?.display_name || data?.username,
           email: data?.email,
           google_sub: data?.google_sub,
-          telegram_sub: data?.telegram_sub
+          telegram_sub: data?.telegram_sub,
+          avatarUrl: data?.avatar_url
         };
         localStorage.setItem('authUser', JSON.stringify(stored));
       } catch (err) {
