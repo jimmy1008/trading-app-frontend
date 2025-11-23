@@ -1670,12 +1670,21 @@ aside{
   gap: 24px;
 }
 
+@media (max-width: 1440px) {
+  #record-modal {
+    max-width: 90vw !important;
+    transform: scale(0.9);
+  }
+}
+
 @media (max-width: 1024px) {
   .record-modal-body {
     grid-template-columns: 1fr;
   }
   #record-modal {
     max-height: 90vh;
+    max-width: 95vw !important;
+    transform: scale(0.8);
   }
 }
 
