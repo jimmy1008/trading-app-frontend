@@ -1,6 +1,5 @@
 const AUTH_KEY = "authUser";
 const TOKEN_KEY = "token";
-const DEFAULT_UID = "100001";
 
 function readAuthUser() {
   try {
@@ -20,21 +19,16 @@ export function saveAuthUser(data) {
 
 export function ensureAuthenticated() {
   const token = localStorage.getItem(TOKEN_KEY);
-  const data = readAuthUser();
-  if (!token || !data.username || !data.email) {
+  if (!token) {
     window.location.href = "login.html";
     return null;
   }
-  if (data.uid !== DEFAULT_UID) {
-    data.uid = DEFAULT_UID;
-    saveAuthUser(data);
-  }
-  return data;
+  return readAuthUser();
 }
 
 function renderUserBasics(user) {
   const name = user?.username || "user";
-  const uid = user?.uid || DEFAULT_UID;
+  const uid = user?.id || user?.uid || "--";
   const avatarSrc = user?.picture;
 
   const nameEl = document.getElementById("user-name");
@@ -82,11 +76,8 @@ export function initUserBasics() {
   return user;
 }
 
-
 export function logout() {
   localStorage.removeItem(AUTH_KEY);
   localStorage.removeItem(TOKEN_KEY);
   window.location.href = "login.html";
 }
-
-
