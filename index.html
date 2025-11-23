@@ -28,12 +28,28 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link rel="stylesheet" href="./assets/css/records.css" data-cache-bust="true">
   <script>
-    // 未登入導回 login
-    const token = localStorage.getItem("token");
-    if (!token) window.location.href = "login.html";
-    if (window.location.hostname === "y1ran.app" && window.location.protocol !== "https:") {
-      window.location.href = "https://" + window.location.hostname + window.location.pathname + window.location.search;
-    }
+    // 未登入導回 login，並先處理 URL token
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const urlToken = params.get("token");
+      const localToken = localStorage.getItem("token");
+
+      if (urlToken && !localToken) {
+        localStorage.setItem("token", urlToken);
+        params.delete("token");
+        const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "");
+        window.history.replaceState({}, "", cleanUrl);
+      }
+
+      const finalToken = localStorage.getItem("token");
+      if (!finalToken) {
+        window.location.href = "login.html";
+      }
+
+      if (window.location.hostname === "y1ran.app" && window.location.protocol !== "https:") {
+        window.location.href = "https://" + window.location.hostname + window.location.pathname + window.location.search;
+      }
+    })();
   </script>
 </head>
 <body class="bg-white text-black">
@@ -459,19 +475,6 @@
   <script type="module">
     import { apiGet } from "./js/api.js";
 
-    (function persistTokenFromQuery() {
-      const params = new URLSearchParams(window.location.search);
-      const token = params.get("token");
-      if (token) {
-        localStorage.setItem("token", token);
-        params.delete("token");
-        const cleanUrl = `${window.location.pathname}${
-          params.toString() ? "?" + params.toString() : ""
-        }`;
-        window.history.replaceState({}, "", cleanUrl);
-      }
-    })();
-
     const navEmail = document.getElementById('nav-email');
     const logoutBtn = document.getElementById('nav-logout');
     const profileLogoutBtn = document.getElementById('profile-logout');
@@ -491,7 +494,7 @@
         return;
       }
       try {
-        const data = await apiGet("/users/me");
+        const data = await apiGet("/auth/me");
         const cleanUser = {
           id: data.id,
           username: data.username,
@@ -502,12 +505,17 @@
         };
         localStorage.setItem('authUser', JSON.stringify(cleanUser));
 
-        if (navEmail) navEmail.textContent = data.email || '--';
-        if (nameEl) nameEl.textContent = data.username || 'user';
-        if (uidEl) uidEl.textContent = `UID : ${data.id ?? '--'}`;
+        if (navEmail) navEmail.textContent = data?.email || '--';
+        if (nameEl) nameEl.textContent = data?.username || 'user';
+        if (uidEl) uidEl.textContent = `UID : ${data?.id ?? '--'}`;
       } catch (err) {
-        console.error(err);
-        performLogout();
+        console.error("loadCurrentUser error", err);
+        const status = err?.response?.status || err?.status;
+        if (status === 401 || status === 403) {
+          performLogout();
+        } else if (navEmail) {
+          navEmail.textContent = "載入失敗";
+        }
       }
     }
 
