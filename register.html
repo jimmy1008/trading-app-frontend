@@ -1,28 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="Content-Encoding" content="identity">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>註冊 y1ran</title>
-  <script>
-    const VERSION = Date.now();
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('link[data-cache-bust],script[data-cache-bust]').forEach(el => {
-        const attr = el.tagName === 'LINK' ? 'href' : 'src';
-        const val = el.getAttribute(attr);
-        if (!val) return;
-        try {
-          const url = new URL(val, location.origin);
-          if (url.origin !== location.origin) return;
-          url.searchParams.set('v', VERSION);
-          el.setAttribute(attr, url.toString());
-        } catch (e) {}
-      });
-    });
-  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
       margin: 0;
@@ -38,183 +25,128 @@
       width: min(420px, 94vw);
       background: #fff;
       border-radius: 18px;
-      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
-      padding: 42px 50px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      padding: 32px 36px;
+      box-shadow: 0 18px 60px rgba(0,0,0,0.1);
+      border: 1px solid #e5e7eb;
     }
     .title {
+      font-size: 28px;
       margin: 0;
-      font-size: 24px;
-      font-weight: 600;
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       text-align: center;
     }
     .subtitle {
-      margin: 0;
+      margin: 0 0 24px 0;
+      color: #6b7280;
       font-size: 14px;
       text-align: center;
-      color: #6b7280;
+    }
+    .form-section {
+      display: grid;
+      gap: 14px;
     }
     .form-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 18px;
     }
-    .form-group label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #4b5563;
-    }
-    .input,
-    .select {
-      height: 48px;
-      border-radius: 12px;
+    label { font-size: 14px; color: #374151; font-weight: 600; }
+    .input {
+      width: 100%;
       border: 1px solid #d1d5db;
+      border-radius: 12px;
       padding: 12px 14px;
       font-size: 15px;
-      font-family: inherit;
       background: #fff;
-      box-sizing: border-box;
     }
-    .gender-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      color: #374151;
-    }
-    .gender-row label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 500;
-    }
-    .gender-row select {
-      width: 180px;
-      display: none;
-    }
-    .gender-row select.active {
-      display: block;
-    }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 14px;
-      color: #374151;
-    }
+    .input:focus { outline: 2px solid #111827; outline-offset: 1px; }
+    .gender-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .gender-row label { font-weight: 500; color: #4b5563; }
+    .gender-select { border: 1px solid #d1d5db; border-radius: 10px; padding: 10px; min-width: 150px; display: none; }
+    .gender-select.active { display: inline-block; }
     .btn {
       width: 100%;
-      height: 48px;
-      border-radius: 12px;
-      border: none;
-      font-size: 16px;
-      font-weight: 600;
-      color: #fff;
       background: #111827;
-      font-family: inherit;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      margin-top: 10px;
-      transition: background 0.2s ease;
+      margin-top: 6px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    .btn:hover { background: #0c111b; }
-    #register-message {
-      min-height: 18px;
-      text-align: center;
-      font-size: 13px;
-    }
-    .toggle-link {
-      text-align: center;
-      font-size: 13px;
-      color: #6b7280;
-    }
-    .toggle-link a {
-      color: #111827;
-      font-weight: 600;
-      text-decoration: none;
-    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    #register-message { margin-top: 10px; font-size: 14px; }
+    .toggle-link { margin-top: 18px; text-align: center; color: #6b7280; font-size: 14px; }
+    .toggle-link a { color: #111827; font-weight: 600; text-decoration: none; }
+    .toggle-link a:hover { text-decoration: underline; }
   </style>
-  <script>
-    if (window.location.hostname === "y1ran.app" && window.location.protocol !== "https:") {
-      window.location.href = "https://" + window.location.hostname + window.location.pathname + window.location.search;
-    }
-  </script>
 </head>
 <body>
   <div class="card">
-    <p class="subtitle">建立屬於你的 y1ran 帳號</p>
     <h1 class="title">註冊 y1ran</h1>
+    <p class="subtitle">建立帳戶後即可開始記錄交易</p>
 
-    <div class="form-group">
-      <label for="reg-username">帳號</label>
-      <input id="reg-username" class="input" type="text" placeholder="輸入帳號">
-    </div>
-    <div class="form-group">
-      <label for="reg-email">電子郵件</label>
-      <input id="reg-email" class="input" type="email" placeholder="name@example.com">
-    </div>
-    <div class="form-group">
-      <label for="reg-password">密碼</label>
-      <input id="reg-password" class="input" type="password" placeholder="輸入密碼">
-      <p id="password-hint" class="text-gray-400 text-xs mt-1 leading-snug hidden">
-        密碼需包含至少一個大寫英文、小寫英文、數字、特殊符號（例如 @#$%^&*），長度需為 8–16 字元
-      </p>
-    </div>
-    <div class="form-group">
-      <label for="reg-password2">再次輸入密碼</label>
-      <input id="reg-password2" class="input" type="password" placeholder="再次確認密碼">
-    </div>
-    <div class="form-group">
-      <label for="reg-invite">邀請碼（可留空）</label>
-      <input id="reg-invite" class="input" type="text" placeholder="選填">
-    </div>
-    <div class="form-group">
-      <label>性別</label>
-      <div class="gender-row">
-        <label><input type="radio" name="gender" value="male" checked> 男</label>
-        <label><input type="radio" name="gender" value="female"> 女</label>
-        <label><input type="radio" name="gender" value="custom"> 自訂</label>
-        <select id="gender-custom" class="select">
-          <option value="自訂">自訂</option>
-          <option value="扶他">扶他</option>
-          <option value="男娘">男娘</option>
-          <option value="人妖">人妖</option>
-        </select>
+    <div class="form-section">
+      <div class="form-group">
+        <label for="reg-username">帳號</label>
+        <input id="reg-username" class="input" type="text" placeholder="輸入帳號">
       </div>
-    </div>
-    <div class="checkbox-row">
-      <input type="checkbox" id="adult-check">
-      <label for="adult-check">我已滿 18 歲</label>
+      <div class="form-group">
+        <label for="reg-email">電子郵件</label>
+        <input id="reg-email" class="input" type="email" placeholder="name@example.com">
+      </div>
+      <div class="form-group">
+        <label for="reg-password">密碼</label>
+        <input id="reg-password" class="input" type="password" placeholder="輸入密碼">
+        <p id="password-hint" class="text-gray-500 text-xs mt-1 leading-snug hidden">密碼需包含大寫字母、小寫字母、數字與特殊符號，長度 8–16 字元</p>
+      </div>
+      <div class="form-group">
+        <label for="reg-password2">再次輸入密碼</label>
+        <input id="reg-password2" class="input" type="password" placeholder="再次確認密碼">
+      </div>
+      <div class="form-group">
+        <label for="reg-invite">邀請碼（可留空）</label>
+        <input id="reg-invite" class="input" type="text" placeholder="選填">
+      </div>
+      <div class="form-group">
+        <label>性別</label>
+        <div class="gender-row">
+          <label><input type="radio" name="gender" value="male" checked> 男</label>
+          <label><input type="radio" name="gender" value="female"> 女</label>
+          <label><input type="radio" name="gender" value="custom"> 自訂</label>
+          <select id="gender-custom" class="gender-select">
+            <option value="custom">自訂</option>
+            <option value="扶他">扶他</option>
+            <option value="男娘">男娘</option>
+            <option value="人妖">人妖</option>
+          </select>
+        </div>
+      </div>
     </div>
 
     <button id="register-btn" class="btn" type="button">註冊</button>
     <div id="register-message"></div>
 
-    <div class="toggle-link">
-      已經有帳號？<a href="login.html">登入</a>
-    </div>
+    <div class="toggle-link">已經有帳號？<a href="login.html">登入</a></div>
   </div>
 
-  <!-- 密碼提示顯示/隱藏 -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const passField = document.getElementById("reg-password");
       const passHint = document.getElementById("password-hint");
-      if (!passField || !passHint) return;
-      passField.addEventListener("focus", () => {
-        passHint.classList.remove("hidden");
-      });
-      passField.addEventListener("blur", () => {
-        passHint.classList.add("hidden");
-      });
+      if (passField && passHint) {
+        passField.addEventListener("focus", () => passHint.classList.remove("hidden"));
+        passField.addEventListener("blur", () => passHint.classList.add("hidden"));
+      }
     });
   </script>
 
-  <script type="module" data-cache-bust="true">
+  <script type="module">
     import { apiPostJson } from "./js/api.js";
 
     const genderRadios = document.querySelectorAll("input[name='gender']");
@@ -235,7 +167,7 @@
       } else {
         genderCustomSelect.classList.remove("active");
         genderCustomSelect.disabled = true;
-        genderCustomSelect.value = "自訂";
+        genderCustomSelect.value = "custom";
       }
     }
 
@@ -253,7 +185,7 @@
       const passRule = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,16}$/;
 
       if (genderValue === "custom") {
-        genderValue = genderCustomSelect.value || "自訂";
+        genderValue = genderCustomSelect.value || "custom";
       }
 
       if (!username || !email || !password || !password2) {
@@ -262,7 +194,7 @@
       }
 
       if (!passRule.test(password)) {
-        alert("密碼需包含大寫、小寫、數字與特殊符號，長度 8–16 字元");
+        alert("密碼需包含大寫、小寫、數字與特殊符號，長度須為 8–16 字元");
         registerBtn.disabled = false;
         registerBtn.textContent = "註冊";
         return;

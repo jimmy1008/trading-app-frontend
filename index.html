@@ -1,51 +1,32 @@
-<!DOCTYPE html>
+ï»¿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="Content-Encoding" content="identity">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¥æ©ö»öªíªO | y1ran</title>
-
-  <script>
-    const VERSION = Date.now();
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('link[data-cache-bust],script[data-cache-bust]').forEach(el => {
-        const attr = el.tagName === 'LINK' ? 'href' : 'src';
-        const val = el.getAttribute(attr);
-        if (!val) return;
-        try {
-          const url = new URL(val, location.origin);
-          if (url.origin !== location.origin) return;
-          url.searchParams.set('v', VERSION);
-          el.setAttribute(attr, url.toString());
-        } catch (e) {}
-      });
-    });
-  </script>
+  <title>äº¤æ˜“å„€è¡¨æ¿ | y1ran</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="./assets/css/records.css" data-cache-bust="true">
+  <link rel="stylesheet" href="./assets/css/records.css">
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const urlToken = params.get("token");
       const localToken = localStorage.getItem("token");
-
       if (urlToken && !localToken) {
         localStorage.setItem("token", urlToken);
         params.delete("token");
         const cleanUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "");
         window.history.replaceState({}, "", cleanUrl);
       }
-
       const finalToken = localStorage.getItem("token");
       if (!finalToken) {
         window.location.href = "login.html";
       }
-
       if (window.location.hostname === "y1ran.app" && window.location.protocol !== "https:") {
         window.location.href = "https://" + window.location.hostname + window.location.pathname + window.location.search;
       }
@@ -56,54 +37,48 @@
   <aside class="w-64 px-6 py-8 flex flex-col border-r border-gray-200 fixed inset-y-0 bg-white z-20">
     <div class="flex-1">
       <div class="w-28 h-28 border border-gray-300 rounded-full mx-auto mb-2 overflow-hidden cursor-pointer" id="avatar-box">
-        <img id="user-avatar" src="./assets/img/avatar-default.png" alt="¨Ï¥ÎªÌÀY¹³" class="w-full h-full object-cover">
+        <img id="user-avatar" src="./assets/img/avatar-default.png" alt="ä½¿ç”¨è€…é ­åƒ" class="w-full h-full object-cover">
         <input id="avatar-input" type="file" accept="image/*" class="hidden">
       </div>
       <div id="user-name" class="text-center font-semibold tracking-wide">user</div>
       <div id="user-uid" class="text-center text-xs text-gray-500 mb-6">UID : --</div>
       <div class="border border-gray-300 rounded-2xl px-4 py-3 mb-6">
         <div id="exchange-list" class="space-y-1"></div>
-        <button id="add-exchange-btn" class="mt-3 w-full border border-gray-300 rounded-xl text-sm py-1 hover:bg-gray-100 transition" aria-haspopup="dialog" aria-controls="exchange-picker-bg">
-          +
-        </button>
+        <button id="add-exchange-btn" class="mt-3 w-full border border-gray-300 rounded-xl text-sm py-1 hover:bg-gray-100 transition" aria-haspopup="dialog" aria-controls="exchange-picker-bg">+</button>
       </div>
     </div>
     <div>
-      <button id="quick-add-btn" class="w-full border border-gray-300 rounded-xl py-2 text-sm hover:bg-gray-100 transition">
-        §Ö³t«Ø¥ß
-      </button>
+      <button id="quick-add-btn" class="w-full border border-gray-300 rounded-xl py-2 text-sm hover:bg-gray-100 transition">å¿«é€Ÿå»ºç«‹</button>
     </div>
   </aside>
 
   <main class="main-air ml-64 p-10">
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 bg-white/80 border border-gray-200 rounded-2xl px-6 py-3 shadow-sm">
       <div>
-        <div class="text-xs text-gray-500">µn¤J±b¸¹</div>
+        <div class="text-xs text-gray-500">ç™»å…¥å¸³è™Ÿ</div>
         <div id="nav-email" class="text-sm font-semibold">--</div>
       </div>
       <div class="flex items-center gap-3">
-        <a id="nav-profile" href="profile.html" class="px-4 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-100 transition">­Ó¤H¸ê°T</a>
-        <button id="nav-logout" class="px-4 py-2 bg-black text-white rounded-xl text-sm hover:bg-gray-800 transition">
-          µn¥X
-        </button>
+        <a id="nav-profile" href="profile.html" class="px-4 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-100 transition">å€‹äººè³‡è¨Š</a>
+        <button id="nav-logout" class="px-4 py-2 bg-black text-white rounded-xl text-sm hover:bg-gray-800 transition">ç™»å‡º</button>
       </div>
     </div>
 
     <section class="page-heading">
       <div class="heading-tabs">
-        <a class="heading-link active" href="index.html">»öªíªO</a>
+        <a class="heading-link active" href="index.html">å„€è¡¨æ¿</a>
         <span class="heading-divider">/</span>
-        <a class="heading-link" href="portfolio.html">¸ê²£</a>
+        <a class="heading-link" href="portfolio.html">è³‡ç”¢</a>
       </div>
     </section>
 
     <section class="hero-section">
       <div class="hero-card hero-grid">
         <div class="hero-main">
-          <div class="hero-label">¸ê²£Á`Äı</div>
+          <div class="hero-label">è³‡ç”¢ç¸½è¦½</div>
           <div id="total-usdt" class="hero-amount">0 USDT</div>
-          <div id="total-twd" class="hero-subtext">? 0 TWD</div>
-          <div class="hero-meta-label mt-4">¤µ¤é·l¯q</div>
+          <div id="total-twd" class="hero-subtext">â‰ˆ 0 TWD</div>
+          <div class="hero-meta-label mt-4">ä»Šæ—¥æç›Š</div>
           <div id="today-pnl" class="hero-meta-value">+0 USDT</div>
         </div>
         <div class="hero-trend">
@@ -114,11 +89,11 @@
         </div>
         <div class="hero-activity">
           <div class="hero-activity-block">
-            <div class="hero-activity-label">¤µ¤é¤w¥æ©ö</div>
-            <div id="today-count" class="hero-activity-value">0 µ§</div>
+            <div class="hero-activity-label">ä»Šæ—¥å·²äº¤æ˜“</div>
+            <div id="today-count" class="hero-activity-value">0 ç­†</div>
           </div>
           <div class="hero-activity-block">
-            <div class="hero-activity-label">¤µ¤é³Ó²v</div>
+            <div class="hero-activity-label">ä»Šæ—¥å‹ç‡</div>
             <div id="today-winrate" class="hero-activity-value">0%</div>
           </div>
         </div>
@@ -129,15 +104,15 @@
       <div class="recent-grid">
         <div>
           <div class="section-header">
-            <h2 class="section-title">³Ìªñ¤@¦¸¥æ©ö</h2>
+            <h2 class="section-title">æœ€è¿‘ä¸€æ¬¡äº¤æ˜“</h2>
           </div>
           <div id="spotlight-card" class="spotlight-card glass-panel empty">
-            <div class="spotlight-empty">©|µL¬ö¿ı</div>
+            <div class="spotlight-empty">å°šç„¡ç´€éŒ„</div>
           </div>
         </div>
         <div>
           <div class="section-header">
-            <h2 class="section-title">¹L¥h 7 ¤Ñ¬¡°Ê</h2>
+            <h2 class="section-title">éå» 7 å¤©æ´»å‹•</h2>
           </div>
           <div class="timeline-card glass-panel compact">
             <div id="activity-dots" class="timeline-dots"></div>
@@ -149,34 +124,34 @@
 
     <section class="behavior-section">
       <div class="section-header">
-        <h2 class="section-title">¥æ©öÃş«¬²Î­p</h2>
+        <h2 class="section-title">äº¤æ˜“é¡å‹çµ±è¨ˆ</h2>
       </div>
       <div class="behavior-grid">
         <div class="behavior-card glass-panel">
-          <div class="behavior-icon">¦h</div>
+          <div class="behavior-icon">å¤š</div>
           <div>
-            <div class="behavior-label">¦h³æ¤ñ¨Ò</div>
+            <div class="behavior-label">å¤šå–®æ¯”ä¾‹</div>
             <div id="behavior-long" class="behavior-value">0%</div>
           </div>
         </div>
         <div class="behavior-card glass-panel">
-          <div class="behavior-icon">ªÅ</div>
+          <div class="behavior-icon">ç©º</div>
           <div>
-            <div class="behavior-label">ªÅ³æ¤ñ¨Ò</div>
+            <div class="behavior-label">ç©ºå–®æ¯”ä¾‹</div>
             <div id="behavior-short" class="behavior-value">0%</div>
           </div>
         </div>
         <div class="behavior-card glass-panel">
-          <div class="behavior-icon">ºb</div>
+          <div class="behavior-icon">æ§“</div>
           <div>
-            <div class="behavior-label">¥­§¡ºb±ì</div>
+            <div class="behavior-label">å¹³å‡æ§“æ¡¿</div>
             <div id="behavior-leverage" class="behavior-value">0x</div>
           </div>
         </div>
         <div class="behavior-card glass-panel">
-          <div class="behavior-icon">±`</div>
+          <div class="behavior-icon">å¸¸</div>
           <div>
-            <div class="behavior-label">±`¥Î¥æ©ö©Ò</div>
+            <div class="behavior-label">å¸¸ç”¨äº¤æ˜“æ‰€</div>
             <div id="behavior-favorite" class="behavior-value">-</div>
           </div>
         </div>
@@ -186,11 +161,11 @@
     <section class="results-section">
       <div class="results-grid">
         <div class="result-card glass-panel">
-          <div class="result-card-title">³Ì¨Î 3 µ§¥æ©ö</div>
+          <div class="result-card-title">æœ€ä½³ 3 ç­†äº¤æ˜“</div>
           <div id="best-trades" class="result-list"></div>
         </div>
         <div class="result-card glass-panel">
-          <div class="result-card-title">³Ì®t 3 µ§¥æ©ö</div>
+          <div class="result-card-title">æœ€å·® 3 ç­†äº¤æ˜“</div>
           <div id="worst-trades" class="result-list"></div>
         </div>
       </div>
@@ -198,45 +173,44 @@
 
     <section class="records-section records-list-section">
       <div class="section-header">
-        <h2 class="section-title">¬ö¿ı</h2>
+        <h2 class="section-title">ç´€éŒ„</h2>
       </div>
       <div id="records-container" class="records-grid"></div>
     </section>
   </main>
 
-  <!-- Exchange Picker -->
   <div id="exchange-picker-bg" class="fixed inset-0 bg-black bg-opacity-30 hidden flex items-center justify-center z-40" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="bg-white w-full max-w-4xl rounded-2xl border border-gray-200 p-8 shadow-2xl">
       <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-semibold">¿ï¾Ü¥æ©ö©Ò</h2>
-        <button id="exchange-picker-close" class="text-gray-500 hover:text-gray-800 text-2xl" aria-label="Ãö³¬">¡Ñ</button>
+        <h2 class="text-2xl font-semibold">é¸æ“‡äº¤æ˜“æ‰€</h2>
+        <button id="exchange-picker-close" class="text-gray-500 hover:text-gray-800 text-2xl" aria-label="é—œé–‰">Ã—</button>
       </div>
       <div class="grid grid-cols-3 md:grid-cols-4 gap-6">
-        <button class="exchange-card" data-ex="binance" aria-label="¸j©w Binance">
+        <button class="exchange-card" data-ex="binance" aria-label="ç¶å®š Binance">
           <img src="./assets/img/binance.png" alt="Binance" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Binance</p>
         </button>
-        <button class="exchange-card" data-ex="bybit" aria-label="¸j©w Bybit">
+        <button class="exchange-card" data-ex="bybit" aria-label="ç¶å®š Bybit">
           <img src="./assets/img/bybit.png" alt="Bybit" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Bybit</p>
         </button>
-        <button class="exchange-card" data-ex="bitget" aria-label="¸j©w Bitget">
+        <button class="exchange-card" data-ex="bitget" aria-label="ç¶å®š Bitget">
           <img src="./assets/img/bitget.png" alt="Bitget" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Bitget</p>
         </button>
-        <button class="exchange-card" data-ex="okx" aria-label="¸j©w OKX">
+        <button class="exchange-card" data-ex="okx" aria-label="ç¶å®š OKX">
           <img src="./assets/img/okx.png" alt="OKX" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">OKX</p>
         </button>
-        <button class="exchange-card" data-ex="bingx" aria-label="¸j©w BingX">
+        <button class="exchange-card" data-ex="bingx" aria-label="ç¶å®š BingX">
           <img src="./assets/img/bingx.png" alt="BingX" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">BingX</p>
         </button>
-        <button class="exchange-card" data-ex="mexc" aria-label="¸j©w MEXC">
+        <button class="exchange-card" data-ex="mexc" aria-label="ç¶å®š MEXC">
           <img src="./assets/img/mexc.png" alt="MEXC" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">MEXC</p>
         </button>
-        <button class="exchange-card" data-ex="gate" aria-label="¸j©w Gate.io">
+        <button class="exchange-card" data-ex="gate" aria-label="ç¶å®š Gate.io">
           <img src="./assets/img/gate.png" alt="Gate.io" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Gate.io</p>
         </button>
@@ -244,10 +218,9 @@
     </div>
   </div>
 
-  <!-- API Modal -->
   <div id="api-modal-bg" class="fixed inset-0 bg-black/30 hidden flex items-center justify-center z-50" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="bg-white w-80 rounded-2xl border border-gray-200 p-6 shadow-xl space-y-4">
-      <h2 id="api-modal-title" class="text-lg font-semibold">¸j©w¥æ©ö©Ò API</h2>
+      <h2 id="api-modal-title" class="text-lg font-semibold">ç¶å®šäº¤æ˜“æ‰€ API</h2>
       <div>
         <label class="block text-sm mb-1 text-gray-700">API Key</label>
         <input id="exchange-key" type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white">
@@ -257,158 +230,154 @@
         <input id="exchange-secret" type="password" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white">
       </div>
       <div>
-        <label class="block text-sm mb-1 text-gray-700">Passphrase¡]Bitget / OKX¡^</label>
+        <label class="block text-sm mb-1 text-gray-700">Passphraseï¼ˆBitget / OKXï¼‰</label>
         <input id="exchange-passphrase" type="password" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white">
       </div>
       <div class="flex justify-end gap-3 pt-2">
-        <button id="api-cancel" class="border border-gray-300 rounded-xl px-4 py-2 text-sm hover:bg-gray-100">¨ú®ø</button>
-        <button id="api-save" class="px-5 py-2 bg-black text-white rounded-xl text-sm hover:bg-gray-800 transition">«O¦s</button>
+        <button id="api-cancel" class="border border-gray-300 rounded-xl px-4 py-2 text-sm hover:bg-gray-100">å–æ¶ˆ</button>
+        <button id="api-save" class="px-5 py-2 bg-black text-white rounded-xl text-sm hover:bg-gray-800 transition">ä¿å­˜</button>
       </div>
     </div>
   </div>
 
-  <!-- Record Modal -->
   <div id="record-modal-bg" class="fixed inset-0 bg-black/30 hidden z-[80] flex items-center justify-center">
     <div id="record-modal" class="w-full bg-white border border-gray-200 rounded-[32px] shadow-2xl p-8 space-y-8">
       <div class="flex justify-between items-center">
-        <h2 class="text-xl font-semibold">§Ö³t«Ø¥ß¥æ©ö¬ö¿ı</h2>
-        <button id="record-close" class="text-2xl text-gray-500 hover:text-gray-800" aria-label="Ãö³¬">¡Ñ</button>
+        <h2 class="text-xl font-semibold">å¿«é€Ÿå»ºç«‹äº¤æ˜“ç´€éŒ„</h2>
+        <button id="record-close" class="text-2xl text-gray-500 hover:text-gray-800" aria-label="é—œé–‰">Ã—</button>
       </div>
       <div class="record-modal-body">
         <div class="record-left-stack space-y-6">
           <div id="record-image-area" class="record-image-drop">
-            <img id="record-image-preview" class="hidden max-h-full object-cover" alt="¬ö¿ıºI¹Ï">
+            <img id="record-image-preview" class="hidden max-h-full object-cover" alt="ç´€éŒ„æˆªåœ–">
             <div class="record-image-placeholder">
-              <span class="text-lg">¡Ï</span>
-              <span>ÂIÀ»©Î©ì¦²¤W¶Ç¥æ©öºI¹Ï</span>
+              <span class="text-lg">ï¼‹</span>
+              <span>é»æ“Šæˆ–æ‹–æ›³ä¸Šå‚³äº¤æ˜“æˆªåœ–</span>
             </div>
             <input id="record-image-input" type="file" accept="image/*" class="hidden">
           </div>
           <div class="record-section">
-            <div class="record-section-title">¥æ©ö¸ê°T</div>
+            <div class="record-section-title">äº¤æ˜“è³‡è¨Š</div>
             <div class="form-grid">
               <div>
-                <label class="block text-sm mb-1 text-gray-600">¼Ğªº</label>
-                <input id="record-symbol" class="record-input-control" placeholder="¨Ò¦p¡GBTC / ETH / SOL">
+                <label class="block text-sm mb-1 text-gray-600">æ¨™çš„</label>
+                <input id="record-symbol" class="record-input-control" placeholder="ä¾‹å¦‚ï¼šBTC / ETH / SOL">
               </div>
               <div>
-                <label class="block text-sm mb-1 text-gray-600">¤é´Á</label>
+                <label class="block text-sm mb-1 text-gray-600">æ—¥æœŸ</label>
                 <input id="record-date" type="date" class="record-input-control bg-white">
               </div>
               <div>
-                <label class="block text-sm mb-1 text-gray-600">¤è¦V</label>
+                <label class="block text-sm mb-1 text-gray-600">æ–¹å‘</label>
                 <select id="record-side" class="record-input-control bg-white">
-                  <option value="">½Ğ¿ï¾Ü</option>
-                  <option value="long">°µ¦h</option>
-                  <option value="short">°µªÅ</option>
+                  <option value="">è«‹é¸æ“‡</option>
+                  <option value="long">åšå¤š</option>
+                  <option value="short">åšç©º</option>
                 </select>
               </div>
               <div>
-                <label class="block text-sm mb-1 text-gray-600">µ²ªG</label>
+                <label class="block text-sm mb-1 text-gray-600">çµæœ</label>
                 <select id="record-result" class="record-input-control bg-white">
-                  <option value="">½Ğ¿ï¾Ü</option>
-                  <option value="win">Àò§Q</option>
-                  <option value="loss">Á«·l</option>
-                  <option value="exit">¥X³õ</option>
-                  <option value="open">«ù­Ü¤¤</option>
+                  <option value="">è«‹é¸æ“‡</option>
+                  <option value="win">ç²åˆ©</option>
+                  <option value="loss">è™§æ</option>
+                  <option value="exit">å‡ºå ´</option>
+                  <option value="open">æŒå€‰ä¸­</option>
                 </select>
               </div>
             </div>
           </div>
           <div class="record-section">
-            <div class="record-section-title">¬ÕÁ«</div>
+            <div class="record-section-title">ç›ˆè™§</div>
             <div>
-              <label class="block text-sm mb-1 text-gray-600">¬ÕÁ«¡]USDT¡^</label>
-              <input id="record-pnl" class="record-input-control" placeholder="¨Ò¦p¡G15 / -13">
+              <label class="block text-sm mb-1 text-gray-600">ç›ˆè™§ï¼ˆUSDTï¼‰</label>
+              <input id="record-pnl" class="record-input-control" placeholder="ä¾‹å¦‚ï¼š15 / -13">
             </div>
           </div>
           <div class="record-section">
-            <div class="record-section-title">ºK­n</div>
-            <textarea id="record-summary" rows="4" class="record-textarea" placeholder="§Ö³t°O¤U³oµ§¥æ©öªº·Qªk©Îµ¦²¤"></textarea>
+            <div class="record-section-title">æ‘˜è¦</div>
+            <textarea id="record-summary" rows="4" class="record-textarea" placeholder="å¿«é€Ÿè¨˜ä¸‹é€™ç­†äº¤æ˜“çš„æƒ³æ³•æˆ–ç­–ç•¥"></textarea>
           </div>
           <div id="record-bottom" class="hidden"></div>
         </div>
         <div class="record-right-stack space-y-5">
           <div class="record-card-panel">
-            <div class="record-section-title">¼ĞÅÒ</div>
+            <div class="record-section-title">æ¨™ç±¤</div>
             <div id="record-tag-chips" class="flex flex-wrap gap-2 mt-3"></div>
           </div>
           <div class="record-card-panel">
-            <div class="record-section-title">·s¼W¼ĞÅÒ</div>
+            <div class="record-section-title">æ–°å¢æ¨™ç±¤</div>
             <div class="flex gap-2 mt-3">
-              <input id="tag-edit-input" type="text" placeholder="¿é¤J©Î·s¼W¼ĞÅÒ" class="flex-1 record-input-control bg-white">
-              <button id="tag-edit-add" type="button" class="bg-black text-white rounded-xl px-4 py-2 text-sm hover:bg-gray-800">·s¼W</button>
+              <input id="tag-edit-input" type="text" placeholder="è¼¸å…¥æˆ–æ–°å¢æ¨™ç±¤" class="flex-1 record-input-control bg-white">
+              <button id="tag-edit-add" type="button" class="bg-black text-white rounded-xl px-4 py-2 text-sm hover:bg-gray-800">æ–°å¢</button>
             </div>
             <div id="tag-edit-list" class="flex flex-wrap gap-2 mt-4"></div>
           </div>
           <div class="record-card-panel">
-            <div class="record-section-title">ÃB¥~Äæ¦ì</div>
+            <div class="record-section-title">é¡å¤–æ¬„ä½</div>
             <div id="record-extra-fields" class="space-y-3 mt-4"></div>
           </div>
         </div>
       </div>
       <div class="record-modal-actions">
-        <button id="record-cancel" class="record-action-btn border border-gray-300 bg-white text-gray-600">¨ú®ø</button>
-        <button id="record-submit" class="record-action-btn bg-black text-white">«O¦s</button>
+        <button id="record-cancel" class="record-action-btn border border-gray-300 bg-white text-gray-600">å–æ¶ˆ</button>
+        <button id="record-submit" class="record-action-btn bg-black text-white">ä¿å­˜</button>
       </div>
     </div>
   </div>
 
-  <!-- Detail Drawer -->
   <div id="detail-bg" class="fixed inset-0 bg-black bg-opacity-30 hidden z-[70] flex items-start justify-end">
     <div id="detail-drawer" class="w-full max-w-md bg-white h-full shadow-2xl transform translate-x-full transition-transform duration-300 overflow-y-auto p-8">
       <div class="flex items-center justify-between mb-6">
-        <h2 id="detail-title" class="text-2xl font-bold">¥æ©ö¬ö¿ı</h2>
-        <button id="detail-close" class="text-gray-500 hover:text-gray-800 text-2xl" aria-label="Ãö³¬">¡Ñ</button>
+        <h2 id="detail-title" class="text-2xl font-bold">äº¤æ˜“ç´€éŒ„</h2>
+        <button id="detail-close" class="text-gray-500 hover:text-gray-800 text-2xl" aria-label="é—œé–‰">Ã—</button>
       </div>
       <div class="mb-6" id="detail-image-area">
-        <img id="detail-image-preview" alt="¬ö¿ıºI¹Ï" class="w-full rounded-xl border border-gray-300 hidden">
-        <div id="detail-image-placeholder" class="text-center text-xs text-gray-400 border border-gray-300 rounded-xl py-12">
-          ©|¥¼¤W¶Ç¹Ï¤ù
-        </div>
+        <img id="detail-image-preview" alt="ç´€éŒ„æˆªåœ–" class="w-full rounded-xl border border-gray-300 hidden">
+        <div id="detail-image-placeholder" class="text-center text-xs text-gray-400 border border-gray-300 rounded-xl py-12">å°šæœªä¸Šå‚³åœ–ç‰‡</div>
         <input id="detail-image-input" type="file" class="hidden" accept="image/*">
       </div>
       <div class="space-y-5">
         <div class="record-line">
-          <label class="record-label">¼Ğªº</label>
+          <label class="record-label">æ¨™çš„</label>
           <input id="detail-symbol" class="record-input" disabled>
         </div>
         <div class="record-line">
-          <label class="record-label">¤é´Á</label>
+          <label class="record-label">æ—¥æœŸ</label>
           <input id="detail-date" type="date" class="record-input" disabled>
         </div>
         <div class="record-line">
-          <label class="record-label">¤è¦V</label>
+          <label class="record-label">æ–¹å‘</label>
           <select id="detail-side" class="record-input" disabled>
-            <option value="long">°µ¦h</option>
-            <option value="short">°µªÅ</option>
+            <option value="long">åšå¤š</option>
+            <option value="short">åšç©º</option>
           </select>
         </div>
         <div class="record-line">
-          <label class="record-label">µ²ªG</label>
+          <label class="record-label">çµæœ</label>
           <select id="detail-result" class="record-input" disabled>
-            <option value="win">Àò§Q</option>
-            <option value="loss">Á«·l</option>
-            <option value="exit">¥X³õ</option>
-            <option value="open">«ù­Ü¤¤</option>
+            <option value="win">ç²åˆ©</option>
+            <option value="loss">è™§æ</option>
+            <option value="exit">å‡ºå ´</option>
+            <option value="open">æŒå€‰ä¸­</option>
           </select>
         </div>
         <div class="record-line">
-          <label class="record-label">¬ÕÁ«</label>
+          <label class="record-label">ç›ˆè™§</label>
           <input id="detail-pnl" class="record-input" disabled>
         </div>
         <div class="record-line">
-          <label class="record-label">ºK­n</label>
+          <label class="record-label">æ‘˜è¦</label>
           <input id="detail-summary" class="record-input" disabled>
         </div>
         <div id="detail-extra-fields" class="space-y-4"></div>
       </div>
       <div class="mt-10 flex justify-between items-center gap-4">
-        <button id="detail-edit" class="px-5 py-2 border border-gray-300 rounded-xl hover:bg-gray-100">½s¿è</button>
+        <button id="detail-edit" class="px-5 py-2 border border-gray-300 rounded-xl hover:bg-gray-100">ç·¨è¼¯</button>
         <div class="flex gap-3">
-          <button id="detail-delete" class="px-4 py-2 border border-red-300 text-red-600 rounded-xl hover:bg-red-50">§R°£</button>
-          <button id="detail-save" class="px-5 py-2 bg-black text-white rounded-xl hover:bg-gray-800 hidden">«O¦s</button>
-          <button id="detail-cancel" class="px-5 py-2 border border-gray-300 rounded-xl hover:bg-gray-100 hidden">¨ú®ø</button>
+          <button id="detail-delete" class="px-4 py-2 border border-red-300 text-red-600 rounded-xl hover:bg-red-50">åˆªé™¤</button>
+          <button id="detail-save" class="px-5 py-2 bg-black text-white rounded-xl hover:bg-gray-800 hidden">ä¿å­˜</button>
+          <button id="detail-cancel" class="px-5 py-2 border border-gray-300 rounded-xl hover:bg-gray-100 hidden">å–æ¶ˆ</button>
         </div>
       </div>
       <div class="mt-10 text-xs text-gray-400" id="detail-id"></div>
@@ -417,22 +386,22 @@
 
   <div id="delete-dialog-bg" class="fixed inset-0 bg-black bg-opacity-40 hidden z-[80] flex items-center justify-center">
     <div id="delete-dialog" class="bg-white rounded-xl shadow-2xl p-6 w-80">
-      <h3 class="text-lg font-semibold mb-4">½T»{§R°£¬ö¿ı</h3>
-      <p class="text-sm text-gray-600 mb-6">§R°£«áµLªk´_­ì¡A½T©w­nÄ~Äò¶Ü¡H</p>
+      <h3 class="text-lg font-semibold mb-4">ç¢ºèªåˆªé™¤ç´€éŒ„</h3>
+      <p class="text-sm text-gray-600 mb-6">åˆªé™¤å¾Œç„¡æ³•å¾©åŸï¼Œç¢ºå®šè¦ç¹¼çºŒå—ï¼Ÿ</p>
       <div class="flex justify-end gap-3">
-        <button id="delete-cancel" class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-100">¨ú®ø</button>
-        <button id="delete-confirm" class="px-4 py-2 bg-red-600 text-white rounded-xl hover:bg-red-700">§R°£</button>
+        <button id="delete-cancel" class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-100">å–æ¶ˆ</button>
+        <button id="delete-confirm" class="px-4 py-2 bg-red-600 text-white rounded-xl hover-bg-red-700">åˆªé™¤</button>
       </div>
     </div>
   </div>
 
   <div id="confirm-delete-box" style="display:none;">
-    <button id="confirm-yes" aria-hidden="true">¬O</button>
-    <button id="confirm-no" aria-hidden="true">§_</button>
+    <button id="confirm-yes" aria-hidden="true">æ˜¯</button>
+    <button id="confirm-no" aria-hidden="true">å¦</button>
   </div>
 
-  <script type="module" src="./assets/js/records.js" data-cache-bust="true"></script>
-  <script type="module" src="./js/main.js" data-cache-bust="true"></script>
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" data-cache-bust="true"></script>
+  <script type="module" src="./assets/js/records.js"></script>
+  <script type="module" src="./js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </body>
 </html>

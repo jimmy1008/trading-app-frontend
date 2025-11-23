@@ -1,31 +1,16 @@
-<!DOCTYPE html>
+ï»¿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="Content-Encoding" content="identity">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>­Ó¤H¸ê°T | y1ran</title>
-  <script>
-    const VERSION = Date.now();
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('link[data-cache-bust],script[data-cache-bust]').forEach(el => {
-        const attr = el.tagName === 'LINK' ? 'href' : 'src';
-        const val = el.getAttribute(attr);
-        if (!val) return;
-        try {
-          const url = new URL(val, location.origin);
-          if (url.origin !== location.origin) return;
-          url.searchParams.set('v', VERSION);
-          el.setAttribute(attr, url.toString());
-        } catch (e) {}
-      });
-    });
-  </script>
+  <title>å€‹äººè³‡è¨Š | y1ran</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="./assets/css/records.css" data-cache-bust="true">
+  <link rel="stylesheet" href="./assets/css/records.css">
   <script>
     if (window.location.hostname === "y1ran.app" && window.location.protocol !== "https:") {
       window.location.href = "https://" + window.location.hostname + window.location.pathname + window.location.search;
@@ -37,12 +22,12 @@
     <div class="w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-gray-100 p-8">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
         <div>
-          <h1 class="text-2xl font-semibold mb-1">­Ó¤H¸ê°T</h1>
-          <p class="text-sm text-gray-500">ÀËµø±b¤á¸ê®Æ¨Ã§ó·s¼ÊºÙ</p>
+          <h1 class="text-2xl font-semibold mb-1">å€‹äººè³‡è¨Š</h1>
+          <p class="text-sm text-gray-500">æª¢è¦–å¸³æˆ¶è³‡æ–™ä¸¦æ›´æ–°æš±ç¨±</p>
         </div>
         <div class="flex items-center gap-3">
-          <a href="index.html" class="px-4 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-100 transition">ªğ¦^»öªíªO</a>
-          <button id="profile-logout" class="px-4 py-2 bg-black text-white rounded-xl text-sm hover:bg-gray-800 transition">µn¥X</button>
+          <a href="index.html" class="px-4 py-2 border border-gray-300 rounded-xl text-sm hover:bg-gray-100 transition">è¿”å›å„€è¡¨æ¿</a>
+          <button id="profile-logout" class="px-4 py-2 bg-black text-white rounded-xl text-sm hover:bg-gray-800 transition">ç™»å‡º</button>
         </div>
       </div>
 
@@ -54,25 +39,25 @@
           </div>
           <div>
             <div class="text-xs text-gray-500">Google ID</div>
-            <div id="profile-google-id" class="text-base">©|¥¼¸j©w</div>
+            <div id="profile-google-id" class="text-base">å°šæœªç¶å®š</div>
           </div>
           <div>
             <div class="text-xs text-gray-500">Telegram ID</div>
-            <div id="profile-telegram-id" class="text-base">©|¥¼¸j©w</div>
+            <div id="profile-telegram-id" class="text-base">å°šæœªç¶å®š</div>
           </div>
         </div>
 
         <form id="nickname-form" class="bg-gray-50 rounded-2xl p-4 space-y-3">
-          <label class="text-sm text-gray-600" for="nickname-input">¼ÊºÙ³]©w</label>
-          <input id="nickname-input" type="text" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="¿é¤J¼ÊºÙ">
-          <button type="submit" class="w-full bg-black text-white rounded-xl py-2 text-sm hover:bg-gray-800 transition">§ó·s¼ÊºÙ</button>
+          <label class="text-sm text-gray-600" for="nickname-input">æš±ç¨±è¨­å®š</label>
+          <input id="nickname-input" type="text" class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-800" placeholder="è¼¸å…¥æš±ç¨±">
+          <button type="submit" class="w-full bg-black text-white rounded-xl py-2 text-sm hover:bg-gray-800 transition">æ›´æ–°æš±ç¨±</button>
           <p id="profile-message" class="text-xs text-gray-500"></p>
         </form>
       </div>
     </div>
   </div>
 
-  <script type="module" data-cache-bust="true">
+  <script type="module">
     import { apiGet, API_BASE, logout as apiLogout, getToken } from "./js/api.js";
     const messageEl = document.getElementById('profile-message');
     const emailEl = document.getElementById('profile-email');
@@ -85,7 +70,7 @@
     }
 
     document.getElementById('profile-logout')?.addEventListener('click', () => {
-      if (confirm('½T©w­nµn¥X¶Ü¡H')) logout();
+      if (confirm('ç¢ºå®šè¦ç™»å‡ºå—ï¼Ÿ')) logout();
     });
 
     async function loadProfile() {
@@ -93,8 +78,8 @@
         const resp = await apiGet("/users/me");
         const data = resp?.user || resp;
         if (emailEl) emailEl.textContent = data?.email || '--';
-        if (googleEl) googleEl.textContent = data?.google_sub || '©|¥¼¸j©w';
-        if (telegramEl) telegramEl.textContent = data?.telegram_sub || '©|¥¼¸j©w';
+        if (googleEl) googleEl.textContent = data?.google_sub || 'å°šæœªç¶å®š';
+        if (telegramEl) telegramEl.textContent = data?.telegram_sub || 'å°šæœªç¶å®š';
         if (nicknameInput) nicknameInput.value = data?.display_name || data?.username || '';
 
         const stored = {
@@ -103,7 +88,8 @@
           email: data?.email,
           google_sub: data?.google_sub,
           telegram_sub: data?.telegram_sub,
-          avatarUrl: data?.avatar_url
+          avatarUrl: data?.avatar_url,
+          display_name: data?.display_name
         };
         localStorage.setItem('authUser', JSON.stringify(stored));
       } catch (err) {
@@ -112,7 +98,7 @@
         if (status === 401 || status === 403) {
           logout();
         } else if (messageEl) {
-          messageEl.textContent = "¸ü¤J¥¢±Ñ¡A½Ğµy«á¦A¸Õ";
+          messageEl.textContent = "è¼‰å…¥å¤±æ•—ï¼Œè«‹ç¨å¾Œå†è©¦";
           messageEl.style.color = "#dc2626";
         }
       }
@@ -122,7 +108,7 @@
       e.preventDefault();
       const nickname = nicknameInput.value.trim();
       if (!nickname) {
-        messageEl.textContent = '½Ğ¿é¤J¼ÊºÙ';
+        messageEl.textContent = 'è«‹è¼¸å…¥æš±ç¨±';
         messageEl.style.color = '#dc2626';
         return;
       }
@@ -136,7 +122,7 @@
           body: JSON.stringify({ displayName: nickname })
         });
         if (!res.ok) throw new Error('update_failed');
-        messageEl.textContent = '¤w§ó·s¼ÊºÙ';
+        messageEl.textContent = 'å·²æ›´æ–°æš±ç¨±';
         messageEl.style.color = '#16a34a';
         const stored = JSON.parse(localStorage.getItem('authUser') || '{}');
         stored.username = nickname;
@@ -144,7 +130,7 @@
         localStorage.setItem('authUser', JSON.stringify(stored));
       } catch (err) {
         console.error(err);
-        messageEl.textContent = '§ó·s¥¢±Ñ¡A½Ğµy«á¦A¸Õ';
+        messageEl.textContent = 'æ›´æ–°å¤±æ•—ï¼Œè«‹ç¨å¾Œå†è©¦';
         messageEl.style.color = '#dc2626';
       }
     });
