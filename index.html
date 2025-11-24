@@ -37,7 +37,7 @@
   <aside class="w-64 px-6 py-8 flex flex-col border-r border-gray-200 fixed inset-y-0 bg-white z-20">
     <div class="flex-1">
       <div class="w-28 h-28 border border-gray-300 rounded-full mx-auto mb-2 overflow-hidden cursor-pointer" id="avatar-box">
-        <img id="user-avatar" src="assets/img/avatar-default.png" alt="" class="w-full h-full object-cover">
+        <img id="user-avatar" src="assets/img/avatar-default.png" alt="使用者頭像" class="w-full h-full object-cover">
         <input id="avatar-input" type="file" accept="image/*" class="hidden">
       </div>
       <div id="user-name" class="text-center font-semibold tracking-wide">user</div>
@@ -179,7 +179,7 @@
     </section>
   </main>
 
-  <div id="exchange-picker-bg" class="fixed inset-0 bg-black bg-opacity-30 hidden flex items-center justify-center z-40" role="dialog" aria-modal="true" aria-hidden="true">
+  <div id="exchange-picker-bg" class="fixed inset-0 bg-black bg-opacity-30 hidden flex items-center justify-center z-40" role="dialog" aria-modal="true">
     <div class="bg-white w-full max-w-4xl rounded-2xl border border-gray-200 p-8 shadow-2xl">
       <div class="flex justify-between items-center mb-6">
         <h2 class="text-2xl font-semibold">選擇交易所</h2>
@@ -187,38 +187,38 @@
       </div>
       <div class="grid grid-cols-3 md:grid-cols-4 gap-6">
         <button class="exchange-card" data-ex="binance" aria-label="綁定 Binance">
-          <img src="assets/img/binance.png" alt="" class="exchange-picker-logo mx-auto mb-2">
+          <img src="assets/img/binance.png" alt="Binance" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Binance</p>
         </button>
         <button class="exchange-card" data-ex="bybit" aria-label="綁定 Bybit">
-          <img src="assets/img/bybit.png" alt="" class="exchange-picker-logo mx-auto mb-2">
+          <img src="assets/img/bybit.png" alt="Bybit" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Bybit</p>
         </button>
         <button class="exchange-card" data-ex="bitget" aria-label="綁定 Bitget">
-          <img src="assets/img/bitget.png" alt="" class="exchange-picker-logo mx-auto mb-2">
+          <img src="assets/img/bitget.png" alt="Bitget" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Bitget</p>
         </button>
         <button class="exchange-card" data-ex="okx" aria-label="綁定 OKX">
-          <img src="assets/img/okx.png" alt="" class="exchange-picker-logo mx-auto mb-2">
+          <img src="assets/img/okx.png" alt="OKX" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">OKX</p>
         </button>
         <button class="exchange-card" data-ex="bingx" aria-label="綁定 BingX">
-          <img src="assets/img/bingx.png" alt="" class="exchange-picker-logo mx-auto mb-2">
+          <img src="assets/img/bingx.png" alt="BingX" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">BingX</p>
         </button>
         <button class="exchange-card" data-ex="mexc" aria-label="綁定 MEXC">
-          <img src="assets/img/mexc.png" alt="" class="exchange-picker-logo mx-auto mb-2">
+          <img src="assets/img/mexc.png" alt="MEXC" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">MEXC</p>
         </button>
         <button class="exchange-card" data-ex="gate" aria-label="綁定 Gate.io">
-          <img src="assets/img/gate.png" alt="" class="exchange-picker-logo mx-auto mb-2">
+          <img src="assets/img/gate.png" alt="Gate.io" class="exchange-picker-logo mx-auto mb-2">
           <p class="text-center text-lg font-medium">Gate.io</p>
         </button>
       </div>
     </div>
   </div>
 
-  <div id="api-modal-bg" class="fixed inset-0 bg-black/30 hidden flex items-center justify-center z-50" role="dialog" aria-modal="true" aria-hidden="true">
+  <div id="api-modal-bg" class="fixed inset-0 bg-black/30 hidden flex items-center justify-center z-50" role="dialog" aria-modal="true">
     <div class="bg-white w-80 rounded-2xl border border-gray-200 p-6 shadow-xl space-y-4">
       <h2 id="api-modal-title" class="text-lg font-semibold">綁定交易所 API</h2>
       <div>
@@ -249,7 +249,7 @@
       <div class="record-modal-body">
         <div class="record-left-stack space-y-6">
           <div id="record-image-area" class="record-image-drop">
-            <img id="record-image-preview" class="hidden max-h-full object-cover" alt="">
+            <img id="record-image-preview" class="hidden max-h-full object-cover" alt="紀錄截圖">
             <div class="record-image-placeholder">
               <span class="text-lg">＋</span>
               <span>點擊或拖曳上傳交易截圖</span>
@@ -333,7 +333,7 @@
         <button id="detail-close" class="text-gray-500 hover:text-gray-800 text-2xl" aria-label="關閉">×</button>
       </div>
       <div class="mb-6" id="detail-image-area">
-        <img id="detail-image-preview" alt="" class="w-full rounded-xl border border-gray-300 hidden">
+        <img id="detail-image-preview" alt="紀錄截圖" class="w-full rounded-xl border border-gray-300 hidden">
         <div id="detail-image-placeholder" class="text-center text-xs text-gray-400 border border-gray-300 rounded-xl py-12">尚未上傳圖片</div>
         <input id="detail-image-input" type="file" class="hidden" accept="image/*">
       </div>
@@ -390,7 +390,7 @@
       <p class="text-sm text-gray-600 mb-6">刪除後無法復原，確定要繼續嗎？</p>
       <div class="flex justify-end gap-3">
         <button id="delete-cancel" class="px-4 py-2 border border-gray-300 rounded-xl hover:bg-gray-100">取消</button>
-        <button id="delete-confirm" class="px-4 py-2 bg-red-600 text-white rounded-xl hover-bg-red-700">刪除</button>
+        <button id="delete-confirm" class="px-4 py-2 bg-red-600 text-white rounded-xl hover:bg-red-700">刪除</button>
       </div>
     </div>
   </div>
@@ -427,22 +427,13 @@
           <p id="nicknameError" class="text-xs text-gray-500 error-text"></p>
         </div>
       </div>
-      <button id="profile-close" class="mt-6 bg-black text-white px-4 py-2 rounded-xl">關閉</button>
+      <button id="profile-modal-close" class="mt-6 bg-black text-white px-4 py-2 rounded-xl">關閉</button>
     </div>
   </div>
 
-  <script type="module" src="./assets/js/records.js"></script>
-  <script type="module" src="./js/main.js"></script>
-  <script type="module" src="./js/profile.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   <script type="module" src="./assets/js/records.js"></script>
   <script type="module" src="./js/main.js"></script>
   <script type="module" src="./js/portfolio-dashboard.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </body>
 </html>
-
-
-
-
-
