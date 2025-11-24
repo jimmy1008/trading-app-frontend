@@ -7,9 +7,12 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-// 靜態檔 (根目錄 + assets + js 指定 MIME)
-app.use(express.static(__dirname));
+// ---------- 靜態檔案：先宣告 ----------
+
+// /assets：圖片、CSS
 app.use("/assets", express.static(path.join(__dirname, "assets")));
+
+// /js：所有前端 JS 模組，強制 MIME
 app.use(
   "/js",
   express.static(path.join(__dirname, "js"), {
@@ -21,9 +24,12 @@ app.use(
   })
 );
 
-// fallback：任何路徑都回傳首頁或預設頁
+// 根目錄：index.html、login.html、register.html...
+app.use(express.static(__dirname));
+
+// ---------- fallback：最後才接，回首頁 ----------
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "register.html"));
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 const port = process.env.PORT || 8080;
