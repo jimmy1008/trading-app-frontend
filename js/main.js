@@ -1,59 +1,85 @@
-﻿const modal = document.getElementById("record-modal");
-const modalBg = document.getElementById("modal-bg");
-const openBtn = document.getElementById("open-record-btn");
-const closeBtn = document.getElementById("modal-close-btn");
-const cancelBtn = document.getElementById("modal-cancel-btn");
-const saveBtn = document.getElementById("modal-save-btn");
-const navProfile = document.getElementById('nav-profile');
-const profileModalBg = document.getElementById('profile-modal-bg');
-const profileClose = document.getElementById('profile-close');
+﻿const recordModal = document.getElementById("record-modal");
+const recordModalBg = document.getElementById("record-modal-bg") || document.getElementById("modal-bg");
+const openRecordBtn = document.getElementById("open-record-btn");
+const recordCloseBtn = document.getElementById("modal-close-btn");
+const recordCancelBtn = document.getElementById("modal-cancel-btn");
+const recordSaveBtn = document.getElementById("modal-save-btn");
 
-// 開啟記錄 modal
-if (openBtn && modal) {
-    openBtn.addEventListener("click", () => {
-        modal.classList.add("active");
-        modalBg?.classList.remove("hidden");
-        document.body.classList.add("no-scroll");
-    });
+const addExchangeBtn = document.getElementById("add-exchange-btn");
+const exchangePickerBg = document.getElementById("exchange-picker-bg");
+const apiModalBg = document.getElementById("api-modal-bg");
+
+const navProfile = document.getElementById("nav-profile");
+const avatarBox = document.getElementById("avatar-box");
+const userNameEl = document.getElementById("user-name");
+const userUidEl = document.getElementById("user-uid");
+const profileModalBg = document.getElementById("profile-modal-bg");
+const profileModalClose = document.getElementById("profile-modal-close") || document.getElementById("profile-close");
+
+function openRecordModal() {
+  recordModal?.classList.add("active");
+  recordModalBg?.classList.remove("hidden");
+  document.body.classList.add("no-scroll");
+}
+function closeRecordModal() {
+  recordModal?.classList.remove("active");
+  recordModalBg?.classList.add("hidden");
+  document.body.classList.remove("no-scroll");
 }
 
-function closeModal() {
-    modal?.classList.remove("active");
-    modalBg?.classList.add("hidden");
-    document.body.classList.remove("no-scroll");
-}
+openRecordBtn?.addEventListener("click", (e) => {
+  e.preventDefault();
+  openRecordModal();
+});
+recordCloseBtn?.addEventListener("click", closeRecordModal);
+recordCancelBtn?.addEventListener("click", closeRecordModal);
+recordModalBg?.addEventListener("click", (e) => {
+  if (e.target === recordModalBg || e.target.id === "record-modal-bg") {
+    closeRecordModal();
+  }
+});
+recordSaveBtn?.addEventListener("click", () => {
+  if (typeof window.saveRecord === "function") {
+    window.saveRecord();
+  } else {
+    alert("已儲存（接後端 API）");
+  }
+  closeRecordModal();
+});
 
-// 背景點擊關閉
-if (modalBg) {
-    modalBg.addEventListener("click", (e) => {
-        if (e.target === modalBg) closeModal();
-    });
-}
+// 交易所選擇器
+addExchangeBtn?.addEventListener("click", () => {
+  exchangePickerBg?.classList.remove("hidden");
+});
+exchangePickerBg?.addEventListener("click", (e) => {
+  if (e.target === exchangePickerBg || e.target.id === "exchange-picker-bg") {
+    exchangePickerBg.classList.add("hidden");
+  }
+});
 
-// 關閉按鈕
-if (closeBtn) closeBtn.addEventListener("click", closeModal);
-if (cancelBtn) cancelBtn.addEventListener("click", closeModal);
+document.querySelectorAll(".exchange-card").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const ex = btn.dataset.ex;
+    console.log("選擇交易所：", ex);
+    exchangePickerBg?.classList.add("hidden");
+    apiModalBg?.classList.remove("hidden");
+  });
+});
 
-// 儲存按鈕
-if (saveBtn) {
-    saveBtn.addEventListener("click", () => {
-        alert("已儲存（接後端 API）");
-        closeModal();
-    });
-}
-
-// 個人資訊彈窗
+// 個人資訊 modal
 function openProfileModal() {
-  profileModalBg?.classList.remove('hidden');
+  profileModalBg?.classList.remove("hidden");
 }
 function closeProfileModal() {
-  profileModalBg?.classList.add('hidden');
+  profileModalBg?.classList.add("hidden");
 }
-navProfile?.addEventListener('click', (e) => {
-  e.preventDefault();
-  openProfileModal();
+[navProfile, avatarBox, userNameEl, userUidEl].forEach((el) => {
+  el?.addEventListener("click", (e) => {
+    e.preventDefault?.();
+    openProfileModal();
+  });
 });
-profileClose?.addEventListener('click', closeProfileModal);
-profileModalBg?.addEventListener('click', (e) => {
+profileModalClose?.addEventListener("click", closeProfileModal);
+profileModalBg?.addEventListener("click", (e) => {
   if (e.target === profileModalBg) closeProfileModal();
 });

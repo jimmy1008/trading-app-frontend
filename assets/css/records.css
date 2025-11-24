@@ -1658,13 +1658,15 @@ aside{
   overflow-y: auto;
 }
 
-#modal-bg {
+#modal-bg,
+#record-modal-bg {
   align-items: flex-start;
   justify-content: center;
   padding: 24px 16px;
 }
 #profile-modal-bg > div,
-#modal-bg > div {
+#modal-bg > div,
+#record-modal-bg > div {
   max-height: 90vh;
   overflow-y: auto;
 }
