@@ -24,8 +24,10 @@ app.use(
   })
 );
 
-// 根目錄：index.html、login.html、register.html...
-app.use(express.static(__dirname));
+// 根目錄：僅回傳首頁
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 // ---------- fallback：最後才接，回首頁 ----------
 app.get("*", (req, res) => {
