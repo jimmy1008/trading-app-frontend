@@ -1,4 +1,4 @@
-﻿const recordModal = document.getElementById("record-modal");
+const recordModal = document.getElementById("record-modal");
 const recordModalBg = document.getElementById("record-modal-bg") || document.getElementById("modal-bg");
 const openRecordBtn = document.getElementById("open-record-btn");
 const recordCloseBtn = document.getElementById("modal-close-btn");
@@ -7,6 +7,7 @@ const recordSaveBtn = document.getElementById("modal-save-btn");
 
 const addExchangeBtn = document.getElementById("add-exchange-btn");
 const exchangePickerBg = document.getElementById("exchange-picker-bg");
+const exchangePickerClose = document.getElementById("exchange-picker-close");
 const apiModalBg = document.getElementById("api-modal-bg");
 
 const navProfile = document.getElementById("nav-profile");
@@ -16,6 +17,7 @@ const userUidEl = document.getElementById("user-uid");
 const profileModalBg = document.getElementById("profile-modal-bg");
 const profileModalClose = document.getElementById("profile-modal-close") || document.getElementById("profile-close");
 
+// ---------- Record Modal ----------
 function openRecordModal() {
   recordModal?.classList.add("active");
   recordModalBg?.classList.remove("hidden");
@@ -42,12 +44,12 @@ recordSaveBtn?.addEventListener("click", () => {
   if (typeof window.saveRecord === "function") {
     window.saveRecord();
   } else {
-    alert("已儲存（接後端 API）");
+    alert("尚未串接後端 API");
   }
   closeRecordModal();
 });
 
-// 交易所選擇器
+// ---------- Exchange Picker ----------
 addExchangeBtn?.addEventListener("click", () => {
   exchangePickerBg?.classList.remove("hidden");
 });
@@ -55,6 +57,9 @@ exchangePickerBg?.addEventListener("click", (e) => {
   if (e.target === exchangePickerBg || e.target.id === "exchange-picker-bg") {
     exchangePickerBg.classList.add("hidden");
   }
+});
+exchangePickerClose?.addEventListener("click", () => {
+  exchangePickerBg?.classList.add("hidden");
 });
 
 document.querySelectorAll(".exchange-card").forEach((btn) => {
@@ -66,7 +71,7 @@ document.querySelectorAll(".exchange-card").forEach((btn) => {
   });
 });
 
-// 個人資訊 modal
+// ---------- Profile Modal ----------
 function openProfileModal() {
   profileModalBg?.classList.remove("hidden");
 }
