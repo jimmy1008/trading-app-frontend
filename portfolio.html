@@ -1,60 +1,47 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-  <meta http-equiv="Content-Encoding" content="identity" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="Content-Encoding" content="identity">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>資產概覽 | y1ran</title>
-  <link rel="stylesheet" href="./assets/css/records.css" />
+  <link rel="stylesheet" href="./assets/css/records.css">
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script type="module">
-    import { fetchUserExchanges, saveUserExchange, deleteUserExchange, fetchBalance, fetchBalanceSummary } from "./js/api.js";
-
-    let exchanges = [];
-    const EX_LIST = ["binance", "bybit", "bitget", "okx", "bingx", "mexc", "gate"];
-
-    async function loadExchangeList() {
-      try {
-        exchanges = await fetchUserExchanges();
-      } catch (err) {
-        console.error(err);
-        exchanges = [];
-      }
-      renderSidebar();
-    }
-
-    function renderSidebar() {
-      EX_LIST.forEach(code => {
-        const el = document.getElementById(`ex-${code}`);
-        if (!el) return;
-        const dot = el.querySelector(".status-dot");
-        const found = exchanges.find(x => x.code === code);
-        if (found) {
-          dot.classList.add("bg-green-500");
-          dot.classList.remove("bg-red-500");
-        } else {
-          dot.classList.add("bg-red-500");
-          dot.classList.remove("bg-green-500");
-        }
-      });
-    }
-
-    window.addEventListener("DOMContentLoaded", loadExchangeList);
-  </script>
 </head>
+<body class="bg-gray-50 text-gray-900">
+  <main class="max-w-6xl mx-auto px-4 py-10 space-y-8">
+    <header class="flex items-center justify-between">
+      <div>
+        <p class="text-sm text-gray-500">資產總覽</p>
+        <h1 class="text-2xl font-semibold">Portfolio</h1>
+      </div>
+      <a href="index.html" class="text-sm text-gray-600 hover:underline">返回儀表板</a>
+    </header>
 
-<body>
-  <!-- 其餘內容保持原狀 -->
-  <div id="portfolioContainer" class="p-4 text-sm text-gray-700"></div>
+    <section class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-1 bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-gray-500 mb-2">總資產</p>
+        <div id="total-asset" class="text-3xl font-bold text-gray-900">-- USDT</div>
+        <p id="portfolio-status" class="text-sm text-gray-500 mt-3"></p>
+      </div>
+      <div class="lg:col-span-2 bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-sm text-gray-500">資產走勢</p>
+        </div>
+        <canvas id="assetChart" height="120"></canvas>
+      </div>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">幣別與餘額</h2>
+      </div>
+      <div id="positions-list" class="space-y-3"></div>
+    </section>
+  </main>
+
   <script type="module" src="./js/portfolio.js"></script>
 </body>
-
 </html>
-
-
-
-
-
-
