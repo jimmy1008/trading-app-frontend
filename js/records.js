@@ -1,20 +1,9 @@
-import { apiGet, apiPost, apiPut, apiDelete } from "../../js/api.js";
+import { apiGet, apiPost, apiPut, apiDelete } from "./api.js";
 
 // ---------- 常數與工具 ----------
-const SIDE_LABELS = {
-  long: "做多",
-  short: "做空",
-};
-
-const RESULT_LABELS = {
-  win: "獲利",
-  loss: "虧損",
-  exit: "提前出場",
-  open: "持倉中",
-};
-
+const SIDE_LABELS = { long: "做多", short: "做空" };
+const RESULT_LABELS = { win: "獲利", loss: "虧損", exit: "提前出場", open: "持倉中" };
 const DEFAULT_TAGS = ["突破", "拉回", "均線", "關鍵點位", "避險"];
-
 const $id = (id) => document.getElementById(id);
 
 const formatDateOnly = (value) => {
@@ -23,12 +12,10 @@ const formatDateOnly = (value) => {
   if (!isNaN(date.getTime())) return date.toISOString().slice(0, 10);
   return typeof value === "string" ? value.slice(0, 10) : "";
 };
-
 const dateToMs = (value) => {
   const d = value ? new Date(value) : null;
   return d && !isNaN(d.getTime()) ? d.getTime() : 0;
 };
-
 const normalizeRecord = (record = {}) => {
   const tradedAt = record.traded_at || record.date || null;
   return {
@@ -57,7 +44,7 @@ let editingId = null;
 let detailInitial = null;
 let detailDirty = false;
 
-// ---------- 取 / 存 Custom Tags ----------
+// ---------- 自訂標籤 ----------
 function loadCustomTags() {
   try {
     customTags = JSON.parse(localStorage.getItem("customRecordTags") || "[]");
@@ -70,7 +57,6 @@ function saveCustomTags() {
   localStorage.setItem("customRecordTags", JSON.stringify(customTags));
 }
 
-// ---------- Tag / 額外欄位 ----------
 function createTagChip(label) {
   const chip = document.createElement("button");
   chip.className = "tag-chip";
@@ -101,32 +87,24 @@ function addExtraField(tag) {
   if (activeTagInputs[tag]) return;
   const container = $id("record-extra-fields") || $id("record-bottom");
   if (!container) return;
-
   const wrapper = document.createElement("div");
   wrapper.className = "extra-field-line";
   wrapper.dataset.tag = tag;
-
   const label = document.createElement("label");
   label.className = "extra-field-label";
   label.textContent = tag;
-  wrapper.appendChild(label);
-
   const input = document.createElement("input");
   input.className = "extra-field-input";
   input.placeholder = "請輸入";
-  wrapper.appendChild(input);
-
   const removeBtn = document.createElement("button");
   removeBtn.type = "button";
   removeBtn.textContent = "刪";
   removeBtn.className = "extra-field-remove";
   removeBtn.addEventListener("click", () => removeExtraField(tag));
-  wrapper.appendChild(removeBtn);
-
+  wrapper.append(label, input, removeBtn);
   container.appendChild(wrapper);
   activeTagInputs[tag] = input;
 }
-
 function removeExtraField(tag) {
   const input = activeTagInputs[tag];
   if (!input) return;
@@ -147,7 +125,6 @@ function renderTagEditList() {
     listBox.appendChild(pill);
   });
 }
-
 function removeCustomTag(tag) {
   customTags = customTags.filter((t) => t !== tag);
   saveCustomTags();
@@ -156,12 +133,10 @@ function removeCustomTag(tag) {
 
 // ---------- Record 表單 ----------
 function resetRecordModal() {
-  ["record-symbol", "record-pnl", "record-summary", "record-image-input", "tag-edit-input", "record-date"].forEach(
-    (id) => {
-      const el = $id(id);
-      if (el) el.value = "";
-    }
-  );
+  ["record-symbol", "record-pnl", "record-summary", "record-image-input", "tag-edit-input", "record-date"].forEach((id) => {
+    const el = $id(id);
+    if (el) el.value = "";
+  });
   ["record-side", "record-result"].forEach((id) => {
     const el = $id(id);
     if (el) el.value = "";
@@ -210,7 +185,6 @@ function renderRecords() {
   const container = $id("records-container");
   if (!container) return;
   container.innerHTML = "";
-
   if (!tradeRecords.length) {
     const empty = document.createElement("div");
     empty.className = "text-center text-gray-500 py-10";
@@ -218,7 +192,6 @@ function renderRecords() {
     container.appendChild(empty);
     return;
   }
-
   tradeRecords.forEach((record) => {
     const card = document.createElement("div");
     card.className = "record-card";
@@ -236,7 +209,6 @@ function renderRecords() {
 
     const body = document.createElement("div");
     body.className = "record-card-body";
-
     const title = document.createElement("div");
     title.className = "record-card-title";
     title.textContent = record.symbol || "-";
@@ -273,7 +245,6 @@ function renderRecords() {
 
     card.appendChild(body);
     card.addEventListener("click", () => openDetail(record.id));
-
     container.appendChild(card);
   });
 }
@@ -384,13 +355,11 @@ async function saveDetail() {
     summary: $id("detail-summary")?.value.trim() || "",
     extra_fields: {},
   };
-
   document.querySelectorAll("#detail-extra-fields .record-line").forEach((line) => {
     const key = line.querySelector("label")?.textContent;
     const val = line.querySelector("input")?.value;
     if (key) payload.extra_fields[key] = val;
   });
-
   try {
     const updated = await apiPut(`/records/${detailInitial.id}`, payload);
     upsertRecord(updated);
@@ -481,7 +450,6 @@ function bindRecordForm() {
       alert("儲存失敗，請稍後再試");
     }
   });
-
   ["record-cancel", "record-close"].forEach((id) => {
     $id(id)?.addEventListener("click", () => {
       resetRecordModal();

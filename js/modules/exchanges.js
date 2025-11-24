@@ -1,5 +1,5 @@
 ﻿import { showModal, hideModal } from '../components/modal.js';
-import { apiPost } from '../../js/api.js';
+import { apiPost } from '../api.js';
 
 const EXCHANGES = {
   binance: { name: 'Binance', logo: './assets/img/binance.png' },
